@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTCF 0114 Topic 6: Systems of Equations | Mini Self-Learning Module</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&family=Cinzel:wght@600;700;800&family=Alex+Brush&display=swap" rel="stylesheet">
+    
+    <!-- html2canvas and jsPDF libraries for Certificate Exports -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            deep: '#6C3CE9',
+                            purple: '#8B5CF6',
+                            pink: '#EC4899',
+                            light: '#F3E8FF',
+                            bg: '#FAF7FF',
+                            dark: '#1F2937'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                        serif: ['Cinzel', 'serif'],
+                        script: ['Alex Brush', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF7FF;
+            color: #1F2937;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Matrix Bracket Styling with Proper Curved Brackets */
+        .matrix-bracket {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            margin: 4px 6px;
+        }
+        .matrix-bracket::before,
+        .matrix-bracket::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 8px;
+            border: 2.5px solid #6C3CE9;
+        }
+        .matrix-bracket::before {
+            left: 0;
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+        }
+        .matrix-bracket::after {
+            right: 0;
+            border-left: none;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .aug-partition {
+            border-right: 2.5px solid #8B5CF6 !important;
+            padding-right: 14px !important;
+            margin-right: 6px !important;
+        }
+
+        /* Math Typography Refinement */
+        .math-symbol {
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3E8FF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8B5CF6;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6C3CE9;
+        }
+
+        /* Nav active & locked styles */
+        .nav-active {
+            background-color: #6C3CE9;
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(108, 60, 233, 0.25);
+        }
+        .nav-locked {
+            opacity: 0.5;
+            cursor: not-allowed !important;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quiz-option-selected {
+            background-color: #F3E8FF !important;
+            border-color: #6C3CE9 !important;
+            box-shadow: 0 0 0 2px #6C3CE9 !important;
+        }
+        .quiz-option-correct {
+            background-color: #DEF7EC !important;
+            border-color: #0E9F6E !important;
+            color: #03543F !important;
+        }
+        .quiz-option-incorrect {
+            background-color: #FDE8E8 !important;
+            border-color: #F05252 !important;
+            color: #9B1C1C !important;
+        }
+
+        /* Certificate Styling */
+        .cert-container {
+            width: 900px;
+            min-height: 630px;
+            background: #ffffff;
+            border: 12px solid #6C3CE9;
+            outline: 4px solid #EC4899;
+            position: relative;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .cert-inner-border {
+            border: 2px solid #8B5CF6;
+            margin: 12px;
+            padding: 30px;
+            height: calc(100% - 24px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Registration Modal Overlay -->
+    <div id="registration-modal" class="fixed inset-0 bg-gray-900/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 sm:p-10 max-w-md w-full shadow-2xl border border-purple-100 fade-in text-center relative overflow-hidden">
+            <div class="w-16 h-16 bg-gradient-to-tr from-brand-deep to-brand-pink text-white rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-purple">MTCF 0114 — Mathematics I</span>
+            <h2 class="text-2xl font-extrabold text-gray-900 mt-1 mb-2">Welcome Student!</h2>
+            <p class="text-xs text-gray-600 mb-6">
+                Please enter your details to start your guided Mini Self-Learning Module on Topic 6: Systems of Equations.
+            </p>
+
+            <form onsubmit="handleRegistration(event)" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Full Name <span class="text-red-500">*</span></label>
+                    <input type="text" id="reg-name-input" required placeholder="e.g. Nur Aisyah Ahmad" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-brand-purple focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Section / Group <span class="text-red-500">*</span></label>
+                    <input type="text" id="reg-section-input" required placeholder="e.g. Section 818" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-brand-purple focus:outline-none">
+                </div>
+
+                <div id="reg-error-msg" class="hidden text-xs text-red-600 bg-red-50 p-3 rounded-xl font-medium"></div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-brand-deep to-brand-pink text-white font-extrabold py-3.5 rounded-xl shadow-lg hover:opacity-95 transition transform hover:-translate-y-0.5 mt-2 flex items-center justify-center space-x-2">
+                    <span>🚀 START MY LEARNING JOURNEY</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="bg-white border-b border-purple-100 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Course & Module Title -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-deep to-brand-pink text-white flex items-center justify-center font-bold text-lg shadow-md">
+                        <i class="fa-solid fa-square-root-variable"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-brand-purple block">MTCF 0114 — Mini Module</span>
+                        <h1 class="text-sm sm:text-lg font-bold text-gray-900 leading-tight">Topic 6: Systems of Equations</h1>
+                    </div>
+                </div>
+
+                <!-- Student Info & Overall Progress -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <div id="header-student-pill" class="hidden bg-purple-50 px-3 py-1.5 rounded-full border border-purple-200 text-xs font-bold text-brand-deep flex items-center space-x-2">
+                        <i class="fa-solid fa-id-badge text-brand-pink"></i>
+                        <span id="header-student-name">Student</span>
+                        <span id="header-student-section" class="bg-purple-200 text-brand-deep px-2 py-0.5 rounded-md text-[10px]">Sec</span>
+                    </div>
+
+                    <div class="flex items-center space-x-2 bg-brand-light px-3 py-1.5 rounded-full border border-purple-200">
+                        <i class="fa-solid fa-chart-line text-brand-deep"></i>
+                        <span class="text-xs font-semibold text-gray-700">Module Progress:</span>
+                        <div class="w-20 bg-gray-200 rounded-full h-2 overflow-hidden">
+                            <div id="header-progress-bar" class="bg-gradient-to-r from-brand-purple to-brand-pink h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <span id="header-progress-text" class="text-xs font-bold text-brand-deep">0%</span>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-600 hover:text-brand-deep focus:outline-none p-2 rounded-lg">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guided Navigation Tabs (Desktop) -->
+        <nav class="hidden md:block bg-purple-50/60 border-t border-purple-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex space-x-1 py-2 overflow-x-auto text-xs font-semibold">
+                    <button id="nav-home" onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-lg text-gray-700 hover:bg-white transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-house"></i> <span>Home</span>
+                    </button>
+                    <button id="nav-learn" onclick="navigateTo('learn')" class="nav-btn px-3 py-2 rounded-lg text-gray-700 hover:bg-white transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-book-open"></i> <span>1. Learn</span>
+                    </button>
+                    <button id="nav-think" onclick="navigateTo('think')" class="nav-btn px-3 py-2 rounded-lg text-gray-700 hover:bg-white transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-brain"></i> <span>2. Think & Decide</span>
+                    </button>
+                    <button id="nav-activities" onclick="navigateTo('activities')" class="nav-btn px-3 py-2 rounded-lg text-gray-700 hover:bg-white transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-puzzle-piece"></i> <span>3. Activities</span>
+                    </button>
+                    <button id="nav-practice" onclick="navigateTo('practice')" class="nav-btn px-3 py-2 rounded-lg text-gray-700 hover:bg-white transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-bullseye"></i> <span>4. Practice</span>
+                    </button>
+                    <button id="nav-quiz" onclick="navigateTo('quiz')" class="nav-btn px-3 py-2 rounded-lg text-gray-700 hover:bg-white transition flex items-center space-x-1.5">
+                        <i id="nav-quiz-icon" class="fa-solid fa-lock text-gray-400"></i> <span>5. Final Quiz</span>
+                    </button>
+                    <button id="nav-results" onclick="navigateTo('results')" class="nav-btn px-3 py-2 rounded-lg text-gray-700 hover:bg-white transition flex items-center space-x-1.5">
+                        <i id="nav-results-icon" class="fa-solid fa-lock text-gray-400"></i> <span>6. Results & Feedback</span>
+                    </button>
+                    <button id="nav-certificate" onclick="navigateTo('certificate')" class="nav-btn px-3 py-2 rounded-lg text-gray-700 hover:bg-white transition flex items-center space-x-1.5">
+                        <i id="nav-cert-icon" class="fa-solid fa-lock text-gray-400"></i> <span>7. Certificate</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-purple-100 px-4 pt-2 pb-4 space-y-1 text-sm font-medium">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-md hover:bg-brand-light">🏠 Home</button>
+            <button onclick="navigateTo('learn'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-md hover:bg-brand-light">📘 1. Learn</button>
+            <button onclick="navigateTo('think'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-md hover:bg-brand-light">🧠 2. Think & Decide</button>
+            <button onclick="navigateTo('activities'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-md hover:bg-brand-light">🧩 3. Activities</button>
+            <button onclick="navigateTo('practice'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-md hover:bg-brand-light">🎯 4. Practice</button>
+            <button onclick="navigateTo('quiz'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-md hover:bg-brand-light">🏆 5. Final Quiz</button>
+            <button onclick="navigateTo('results'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-md hover:bg-brand-light">📊 6. Results & Feedback</button>
+            <button onclick="navigateTo('certificate'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-md hover:bg-brand-light">🎓 7. Certificate</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+
+        <!-- Persistent Module Journey Roadmap Tracker -->
+        <div class="bg-white rounded-2xl p-4 border border-purple-100 shadow-sm mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div class="flex items-center space-x-2">
+                    <span class="font-bold uppercase tracking-wider text-brand-purple">Your Learning Roadmap:</span>
+                    <span id="roadmap-current-step" class="font-semibold text-gray-600 bg-purple-100 px-2.5 py-0.5 rounded-full">Step 1: Registration</span>
+                </div>
+                <!-- Step Pills Row -->
+                <div class="flex flex-wrap items-center gap-1.5 font-bold text-[11px]">
+                    <span id="step-pill-1" class="px-2 py-1 rounded-md bg-brand-deep text-white">01. Learn</span>
+                    <i class="fa-solid fa-chevron-right text-[9px] text-gray-300"></i>
+                    <span id="step-pill-2" class="px-2 py-1 rounded-md bg-gray-100 text-gray-500">02. Think</span>
+                    <i class="fa-solid fa-chevron-right text-[9px] text-gray-300"></i>
+                    <span id="step-pill-3" class="px-2 py-1 rounded-md bg-gray-100 text-gray-500">03. Act</span>
+                    <i class="fa-solid fa-chevron-right text-[9px] text-gray-300"></i>
+                    <span id="step-pill-4" class="px-2 py-1 rounded-md bg-gray-100 text-gray-500">04. Practise</span>
+                    <i class="fa-solid fa-chevron-right text-[9px] text-gray-300"></i>
+                    <span id="step-pill-5" class="px-2 py-1 rounded-md bg-gray-100 text-gray-500">05. Quiz</span>
+                    <i class="fa-solid fa-chevron-right text-[9px] text-gray-300"></i>
+                    <span id="step-pill-6" class="px-2 py-1 rounded-md bg-gray-100 text-gray-500">06. Feedback</span>
+                    <i class="fa-solid fa-chevron-right text-[9px] text-gray-300"></i>
+                    <span id="step-pill-7" class="px-2 py-1 rounded-md bg-gray-100 text-gray-500">🎓 Cert</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. HOME SECTION -->
+        <section id="section-home" class="tab-content fade-in">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-brand-deep via-purple-600 to-brand-pink rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden mb-8">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl font-mono select-none">
+                    [A │ B]
+                </div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase inline-block mb-3 border border-white/30">
+                        MTCF 0114 — Mini Self-Learning Module
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">
+                        Topic 6: Systems of Equations
+                    </h2>
+                    <p class="text-purple-100 text-lg sm:text-xl font-medium mb-6">
+                        Learn matrices. Master row operations. Solve systems step by step.
+                    </p>
+                    <p class="text-purple-100/90 text-sm sm:text-base leading-relaxed mb-8">
+                        Welcome! This mini self-learning module will guide you through Topic 6 step by step. Learn the concepts, practice decision making, test your skills, and earn your official Certificate of Completion!
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <button onclick="startJourneyButton()" class="bg-white text-brand-deep font-bold px-6 py-3.5 rounded-xl shadow-lg hover:bg-purple-50 transition transform hover:-translate-y-0.5 flex items-center space-x-2">
+                            <i class="fa-solid fa-play"></i>
+                            <span id="home-start-btn-text">Start My Learning Journey</span>
+                        </button>
+                        <button onclick="navigateTo('think')" class="bg-white/20 backdrop-blur-md border border-white/40 text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-white/30 transition flex items-center space-x-2">
+                            <i class="fa-solid fa-brain"></i>
+                            <span>🧠 Think & Decide</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Module Overview Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-2xl border border-purple-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-brand-deep flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-lg mb-2">1. Guided Notes & Understanding</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        8 structured lessons covering matrix types, EROs, Gaussian elimination, Gauss–Jordan, and matrix inverses ($AX = B$).
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-purple-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-pink-100 text-brand-pink flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-lg mb-2">2. Reasoning & Decision Tools</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Move beyond mechanics. Evaluate matrix strategies, detect calculation errors, and build your Thinking Profile.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-purple-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-brand-deep flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-lg mb-2">3. Quiz & Certificate</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Complete the 15-question knowledge assessment to unlock your personalized Certificate of Completion in PNG or PDF format!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LEARN SECTION -->
+        <section id="section-learn" class="tab-content hidden fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Sidebar Navigation for Lessons -->
+                <div class="lg:col-span-4 bg-white rounded-2xl p-4 border border-purple-100 shadow-sm h-fit">
+                    <div class="flex items-center justify-between mb-2 px-3 py-1">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400">Topic 6 Lessons</h3>
+                        <span id="lesson-progress-badge" class="text-xs font-extrabold text-brand-deep">0 / 8 Done</span>
+                    </div>
+                    <div class="space-y-1" id="lesson-nav-list">
+                        <!-- Dynamic Lesson Tabs -->
+                    </div>
+                </div>
+
+                <!-- Lesson Content Area -->
+                <div class="lg:col-span-8 bg-white rounded-2xl p-6 sm:p-8 border border-purple-100 shadow-sm" id="lesson-content-container">
+                    <!-- Dynamic Lesson View -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. THINK & DECIDE SECTION -->
+        <section id="section-think" class="tab-content hidden fade-in">
+            <div class="bg-white rounded-2xl p-6 border border-purple-100 shadow-sm mb-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-brand-purple uppercase tracking-wider flex items-center space-x-1">
+                            <i class="fa-solid fa-brain"></i> <span>Mathematical Reasoning & Strategy</span>
+                        </span>
+                        <h2 class="text-2xl font-extrabold text-gray-900 mt-0.5">🧠 Think & Decide</h2>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1 max-w-2xl">
+                            Move beyond mechanical calculation. Observe, analyze, choose efficient pathways, detect errors, and experience the consequences of your decisions.
+                        </p>
+                    </div>
+
+                    <!-- Thinking Profile Metric Bar -->
+                    <div id="thinking-profile-bar" class="bg-purple-50 p-3.5 rounded-xl border border-purple-100 flex items-center justify-between gap-4 shrink-0 min-w-[280px]">
+                        <div class="text-center">
+                            <span class="block text-[10px] font-bold uppercase text-gray-500">🎯 Accuracy</span>
+                            <span id="think-metric-acc" class="text-base font-extrabold text-brand-deep">0%</span>
+                        </div>
+                        <div class="w-px h-8 bg-purple-200"></div>
+                        <div class="text-center">
+                            <span class="block text-[10px] font-bold uppercase text-gray-500">🧠 Reasoning</span>
+                            <span id="think-metric-reas" class="text-base font-extrabold text-brand-pink">0%</span>
+                        </div>
+                        <div class="w-px h-8 bg-purple-200"></div>
+                        <div class="text-center">
+                            <span class="block text-[10px] font-bold uppercase text-gray-500">⚡ Efficiency</span>
+                            <span id="think-metric-eff" class="text-base font-extrabold text-purple-600">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Selector Menu -->
+                <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-purple-100">
+                    <button onclick="loadThinkActivity(1)" id="think-tab-1" class="think-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">1. What Next? 🧭</button>
+                    <button onclick="loadThinkActivity(2)" id="think-tab-2" class="think-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">2. Strategy 🎯</button>
+                    <button onclick="loadThinkActivity(3)" id="think-tab-3" class="think-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">3. Detective 🔎</button>
+                    <button onclick="loadThinkActivity(4)" id="think-tab-4" class="think-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">4. Error Hunter 🐞</button>
+                    <button onclick="loadThinkActivity(5)" id="think-tab-5" class="think-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">5. Predict 🔮</button>
+                    <button onclick="loadThinkActivity(6)" id="think-tab-6" class="think-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">6. Stop or Continue? 🛑</button>
+                    <button onclick="loadThinkActivity(7)" id="think-tab-7" class="think-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">7. Which is Better? ⚖️</button>
+                    <button onclick="loadThinkActivity(8)" id="think-tab-8" class="think-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">8. Decision Game 🚨</button>
+                    <button onclick="loadThinkActivity(9)" id="think-tab-9" class="think-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">9. What If? 🤔</button>
+                    <button onclick="loadThinkActivity(10)" id="think-tab-10" class="think-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">10. Final Journey 🏆</button>
+                </div>
+            </div>
+
+            <div id="think-viewport" class="bg-white rounded-2xl p-6 sm:p-8 border border-purple-100 shadow-sm min-h-[480px]">
+                <!-- Dynamic Content -->
+            </div>
+        </section>
+
+        <!-- 4. ACTIVITIES SECTION -->
+        <section id="section-activities" class="tab-content hidden fade-in">
+            <div class="bg-white rounded-2xl p-6 border border-purple-100 shadow-sm mb-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold text-brand-pink uppercase tracking-wider">Interactive Modules</span>
+                        <h2 class="text-2xl font-bold text-gray-900">Concept Practice Activities</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="loadActivity(1)" id="act-tab-1" class="act-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">1. Match</button>
+                        <button onclick="loadActivity(2)" id="act-tab-2" class="act-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">2. Multiply?</button>
+                        <button onclick="loadActivity(3)" id="act-tab-3" class="act-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">3. Augmented</button>
+                        <button onclick="loadActivity(4)" id="act-tab-4" class="act-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">4. Row Op</button>
+                        <button onclick="loadActivity(5)" id="act-tab-5" class="act-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">5. Gaussian Sim</button>
+                        <button onclick="loadActivity(6)" id="act-tab-6" class="act-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">6. Gauss-Jordan</button>
+                        <button onclick="loadActivity(7)" id="act-tab-7" class="act-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">7. Detective 🔎</button>
+                        <button onclick="loadActivity(8)" id="act-tab-8" class="act-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand-light transition">8. Find Inverse</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="activity-viewport" class="bg-white rounded-2xl p-6 sm:p-8 border border-purple-100 shadow-sm min-h-[450px]">
+                <!-- Dynamic Activity View -->
+            </div>
+        </section>
+
+        <!-- 5. PRACTICE SECTION -->
+        <section id="section-practice" class="tab-content hidden fade-in">
+            <div class="bg-white rounded-2xl p-6 border border-purple-100 shadow-sm mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold text-brand-purple uppercase tracking-wider">Skill Reinforcement</span>
+                        <h2 class="text-2xl font-bold text-gray-900">Practice Zone</h2>
+                        <p class="text-sm text-gray-600">Select a difficulty level to test your knowledge with instant feedback.</p>
+                    </div>
+                    <div class="flex bg-purple-50 p-1 rounded-xl border border-purple-100 self-start sm:self-auto">
+                        <button onclick="setPracticeLevel('basic')" id="lvl-btn-basic" class="px-4 py-2 rounded-lg text-xs font-bold transition">🟢 BASIC</button>
+                        <button onclick="setPracticeLevel('intermediate')" id="lvl-btn-intermediate" class="px-4 py-2 rounded-lg text-xs font-bold transition">🟡 INTERMEDIATE</button>
+                        <button onclick="setPracticeLevel('challenge')" id="lvl-btn-challenge" class="px-4 py-2 rounded-lg text-xs font-bold transition">🔴 CHALLENGE</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="practice-container" class="space-y-6">
+                <!-- Practice Questions -->
+            </div>
+        </section>
+
+        <!-- 6. FINAL QUIZ SECTION -->
+        <section id="section-quiz" class="tab-content hidden fade-in">
+            <!-- Quiz Locked Card -->
+            <div id="quiz-locked-card" class="bg-white rounded-2xl p-8 border border-purple-100 shadow-sm text-center max-w-2xl mx-auto">
+                <div class="w-20 h-20 rounded-3xl bg-gray-100 text-gray-400 flex items-center justify-center text-3xl mx-auto mb-6">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h2 class="text-2xl font-extrabold text-gray-900 mb-2">Final Quiz Locked</h2>
+                <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                    Please complete the required learning sections (Learn, Think & Decide, Activities, and Practice) before taking the Final Assessment.
+                </p>
+                <div id="quiz-lock-reasons" class="text-left bg-purple-50 p-4 rounded-xl text-xs space-y-1.5 text-gray-700 mb-6">
+                    <!-- Dynamic Lock List -->
+                </div>
+            </div>
+
+            <!-- Quiz Intro Card (Unlocked) -->
+            <div id="quiz-intro-card" class="hidden bg-white rounded-2xl p-8 border border-purple-100 shadow-sm text-center max-w-2xl mx-auto">
+                <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-brand-deep to-brand-pink text-white flex items-center justify-center text-3xl mx-auto mb-6 shadow-lg">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h2 class="text-3xl font-extrabold text-gray-900 mb-2">Topic 6 Final Assessment</h2>
+                <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                    This quiz tests your complete mastery of Topic 6 (Matrices, EROs, Gaussian Elimination, Gauss–Jordan, Inverses, and $AX=B$).
+                </p>
+
+                <div class="grid grid-cols-3 gap-4 text-left mb-8 bg-purple-50 p-4 rounded-xl border border-purple-100 text-xs">
+                    <div>
+                        <span class="text-gray-500 block">Questions</span>
+                        <span class="font-bold text-gray-800 text-sm">15 Randomised</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-500 block">Syllabus Scope</span>
+                        <span class="font-bold text-gray-800 text-sm">Topic 6.1 - 6.3</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-500 block">Certificate Requirement</span>
+                        <span class="font-bold text-gray-800 text-sm">Complete Quiz</span>
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()" class="bg-gradient-to-r from-brand-deep to-brand-pink text-white font-extrabold px-8 py-4 rounded-xl shadow-lg hover:opacity-95 transition transform hover:-translate-y-0.5 w-full sm:w-auto">
+                    <i class="fa-solid fa-play mr-2"></i> Start Final Quiz
+                </button>
+            </div>
+
+            <!-- Quiz Running View -->
+            <div id="quiz-running-card" class="hidden bg-white rounded-2xl p-6 sm:p-8 border border-purple-100 shadow-sm max-w-3xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <span id="quiz-question-counter" class="text-xs font-bold text-brand-purple uppercase tracking-wider">Question 1 of 15</span>
+                    <span id="quiz-score-live" class="text-xs font-semibold text-gray-500">Score: 0</span>
+                </div>
+                <div class="w-full bg-gray-100 rounded-full h-2 mb-6 overflow-hidden">
+                    <div id="quiz-progress-fill" class="bg-gradient-to-r from-brand-deep to-brand-pink h-2 transition-all duration-300" style="width: 6.66%"></div>
+                </div>
+
+                <div id="quiz-question-text" class="text-base sm:text-lg font-bold text-gray-900 mb-6 leading-snug">
+                    <!-- Dynamic Question -->
+                </div>
+
+                <div id="quiz-options-container" class="space-y-3 mb-6">
+                    <!-- Options -->
+                </div>
+
+                <div id="quiz-feedback-box" class="hidden rounded-xl p-4 mb-6 border text-sm">
+                    <!-- Feedback -->
+                </div>
+
+                <div class="flex justify-end">
+                    <button id="quiz-next-btn" onclick="nextQuizQuestion()" disabled class="bg-gray-200 text-gray-400 font-bold px-6 py-3 rounded-xl cursor-not-allowed transition flex items-center space-x-2">
+                        <span>Next Question</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. RESULTS & TEACHER FEEDBACK SECTION -->
+        <section id="section-results" class="tab-content hidden fade-in">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <!-- Summary Card -->
+                <div class="bg-white rounded-2xl p-8 border border-purple-100 shadow-sm text-center">
+                    <div id="res-badge-icon" class="w-20 h-20 rounded-full bg-purple-100 text-brand-deep flex items-center justify-center text-3xl mx-auto mb-4">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-gray-900 mb-1">Module Final Results</h2>
+                    <p id="res-student-subtitle" class="text-sm font-semibold text-brand-purple mb-6">Student: -- | Section: --</p>
+
+                    <div class="bg-purple-50 rounded-2xl p-6 border border-purple-100 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center mb-6">
+                        <div>
+                            <span class="text-xs text-gray-500 uppercase block font-semibold">Quiz Score</span>
+                            <span id="res-score" class="text-2xl font-extrabold text-gray-900">0/15</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-500 uppercase block font-semibold">Percentage</span>
+                            <span id="res-percent" class="text-2xl font-extrabold text-brand-purple">0%</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-500 uppercase block font-semibold">Correct</span>
+                            <span id="res-correct" class="text-2xl font-extrabold text-green-600">0</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-500 uppercase block font-semibold">Incorrect</span>
+                            <span id="res-incorrect" class="text-2xl font-extrabold text-red-500">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Teacher Feedback Box -->
+                    <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-6 rounded-2xl border border-purple-200 text-left space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-deep text-white flex items-center justify-center text-lg font-bold">
+                                👩‍🏫
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-gray-900 text-base">Teacher's Personalised Feedback</h4>
+                                <span class="text-xs text-brand-purple">Centre for Foundation Studies • Mathematics I</span>
+                            </div>
+                        </div>
+                        <p id="teacher-feedback-text" class="text-xs sm:text-sm text-gray-800 leading-relaxed bg-white p-4 rounded-xl border border-purple-100 font-medium">
+                            <!-- Generated Feedback -->
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Skill Analysis Grid -->
+                <div class="bg-white rounded-2xl p-6 border border-purple-100 shadow-sm">
+                    <h3 class="font-bold text-gray-900 text-base mb-4 flex items-center justify-between">
+                        <span>Topic 6 Skill Breakdown Analysis</span>
+                        <span class="text-xs text-gray-400 font-normal">Based on your quiz performance</span>
+                    </h3>
+                    <div id="skills-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <!-- Dynamic Skills -->
+                    </div>
+                </div>
+
+                <div class="text-center pt-2">
+                    <button onclick="navigateTo('certificate')" class="bg-gradient-to-r from-brand-deep to-brand-pink text-white font-extrabold text-sm px-8 py-4 rounded-xl shadow-lg hover:opacity-95 transition">
+                        🎓 View & Download My Certificate →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. CERTIFICATE SECTION -->
+        <section id="section-certificate" class="tab-content hidden fade-in">
+            <!-- Cert Locked View -->
+            <div id="cert-locked-card" class="bg-white rounded-2xl p-8 border border-purple-100 shadow-sm text-center max-w-2xl mx-auto">
+                <div class="w-20 h-20 rounded-3xl bg-gray-100 text-gray-400 flex items-center justify-center text-3xl mx-auto mb-6">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h2 class="text-2xl font-extrabold text-gray-900 mb-2">Certificate Locked</h2>
+                <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                    Complete all lessons, decision activities, practice sets, and the Final Quiz to earn your official Certificate of Completion.
+                </p>
+            </div>
+
+            <!-- Cert Unlocked View -->
+            <div id="cert-unlocked-card" class="hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl border border-purple-100 shadow-sm text-center max-w-4xl mx-auto">
+                    <h2 class="text-2xl font-extrabold text-gray-900 mb-2">🎓 Congratulations! Your Certificate is Ready</h2>
+                    <p class="text-xs sm:text-sm text-gray-600 mb-6">You have successfully completed the MTCF 0114 Topic 6 Mini Self-Learning Module.</p>
+
+                    <!-- Export Action Buttons -->
+                    <div class="flex flex-wrap justify-center gap-4 mb-8">
+                        <button onclick="downloadCertificatePNG()" class="bg-brand-deep text-white font-bold text-xs px-6 py-3 rounded-xl shadow hover:bg-brand-purple transition flex items-center space-x-2">
+                            <i class="fa-solid fa-file-image"></i>
+                            <span>Download as PNG</span>
+                        </button>
+                        <button onclick="downloadCertificatePDF()" class="bg-brand-pink text-white font-bold text-xs px-6 py-3 rounded-xl shadow hover:opacity-90 transition flex items-center space-x-2">
+                            <i class="fa-solid fa-file-pdf"></i>
+                            <span>Download as PDF</span>
+                        </button>
+                    </div>
+
+                    <!-- Render Target Certificate Container (Landscape) -->
+                    <div class="overflow-x-auto flex justify-center p-2">
+                        <div id="certificate-render-target" class="cert-container text-gray-900 flex flex-col justify-between select-none">
+                            <div class="cert-inner-border">
+                                <!-- Top Branding -->
+                                <div>
+                                    <div class="flex justify-between items-center mb-4 border-b pb-4 border-purple-200">
+                                        <div class="text-left">
+                                            <span class="text-[10px] font-bold uppercase tracking-widest text-brand-purple block">CENTRE FOR FOUNDATION STUDIES</span>
+                                            <span class="text-xs font-extrabold text-gray-800">INTERNATIONAL ISLAMIC UNIVERSITY MALAYSIA</span>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="text-[10px] font-mono text-gray-400 block">MTCF 0114 — MATHEMATICS I</span>
+                                            <span class="text-xs font-bold text-brand-pink">TOPIC 6 MODULE</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-center mt-6">
+                                        <h1 class="font-serif text-3xl font-bold tracking-wider text-brand-deep mb-1 uppercase">Certificate of Completion</h1>
+                                        <span class="text-xs text-gray-500 italic">This certificate is proudly awarded to</span>
+                                    </div>
+                                </div>
+
+                                <!-- Student Name & Statement -->
+                                <div class="text-center my-6">
+                                    <h2 id="cert-student-name-display" class="font-script text-5xl text-gray-900 font-bold mb-3 text-brand-deep">
+                                        [Student Full Name]
+                                    </h2>
+                                    <p class="text-xs text-gray-600 max-w-xl mx-auto leading-relaxed">
+                                        in recognition of successfully completing all guided learning notes, mathematical reasoning activities, practice sets, and the final assessment for
+                                    </p>
+                                    <h3 class="text-base font-extrabold text-gray-800 mt-2">
+                                        Topic 6: Systems of Equations (Matrices, EROs, Gaussian & Gauss–Jordan)
+                                    </h3>
+                                </div>
+
+                                <!-- Bottom Scores & Verification -->
+                                <div>
+                                    <div class="grid grid-cols-3 gap-4 bg-purple-50 p-4 rounded-xl border border-purple-100 text-center mb-6 text-xs">
+                                        <div>
+                                            <span class="text-[10px] uppercase font-bold text-gray-400 block">Section</span>
+                                            <span id="cert-section-display" class="font-bold text-gray-800 text-sm">--</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] uppercase font-bold text-gray-400 block">Final Assessment Score</span>
+                                            <span id="cert-score-display" class="font-bold text-brand-deep text-sm">-- / 15 (--%)</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] uppercase font-bold text-gray-400 block">Date Completed</span>
+                                            <span id="cert-date-display" class="font-bold text-gray-800 text-sm">--</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-between items-end text-[10px] text-gray-400 border-t pt-3 border-purple-100">
+                                        <span>Official Digital Verification • MTCF 0114</span>
+                                        <span class="font-mono">VALIDATED LEARNING MODULE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-purple-100 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-gray-500">
+            <p>MTCF 0114 — Mathematics I • Centre for Foundation Studies</p>
+            <p class="mt-1">Topic 6: Systems of Equations Mini Self-Learning Module</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global Application State
+        let APP_STATE = {
+            isRegistered: false,
+            studentName: '',
+            studentSection: '',
+            currentTab: 'home',
+            activeLessonId: 1,
+            activeThinkActId: 1,
+            activeActivityId: 1,
+            practiceLevel: 'basic',
+            lessonsCompleted: {},
+            thinkCompleted: {},
+            activitiesCompleted: {},
+            practiceAttempted: 0,
+            practiceCompleted: false,
+            thinkStats: { accHits: 0, accTotal: 0, reasHits: 0, reasTotal: 0, effHits: 0, effTotal: 0 },
+            quizSkillResults: {},
+            lastQuizScore: null,
+            bestQuizScore: null,
+            quizAttempts: 0,
+            completionDate: ''
+        };
+
+        function renderMatrixHTML(data, options = {}) {
+            const rows = data.length;
+            const cols = data[0].length;
+
+            let html = `<div class="inline-flex flex-col items-center my-2 overflow-x-auto max-w-full">`;
+            if (options.label) {
+                html += `<span class="text-xs font-semibold text-gray-500 mb-1">${options.label}</span>`;
+            }
+            html += `<div class="matrix-bracket bg-white shadow-xs rounded-lg">`;
+            html += `<table class="border-collapse font-mono text-sm sm:text-base">`;
+
+            for (let r = 0; r < rows; r++) {
+                const isHlRow = options.highlightRow === r;
+                html += `<tr class="${isHlRow ? 'bg-purple-100 font-bold text-brand-deep' : ''}">`;
+                for (let c = 0; c < cols; c++) {
+                    const isAugBorder = (options.augColIndex !== undefined && c === options.augColIndex);
+                    let cellVal = String(data[r][c]);
+                    cellVal = cellVal.replace(/-/g, '−');
+
+                    html += `<td class="px-3 py-1.5 text-center min-w-[36px] ${isAugBorder ? 'aug-partition' : ''}">${cellVal}</td>`;
+                }
+                html += `</tr>`;
+            }
+
+            html += `</table></div></div>`;
+            return html;
+        }
+
+        function triggerMathTypeset() {
+            setTimeout(() => {
+                if (window.MathJax && window.MathJax.typesetPromise) {
+                    window.MathJax.typesetPromise().catch(err => console.debug('MathJax error:', err));
+                }
+            }, 50);
+        }
+
+        const LESSONS = [
+            {
+                id: 1,
+                title: "1. Matrix Refresher",
+                subtitle: "Types & Basic Operations",
+                badge: "REVIEW",
+                keyIdea: "A matrix is a rectangular array of numbers arranged in rows and columns specified by its dimension $m \\times n$ (rows $\\times$ columns).",
+                cards: [
+                    {
+                        title: "Key Special Matrices to Know",
+                        content: `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <div class="bg-purple-50/70 p-2.5 rounded-lg border border-purple-100"><strong class="text-brand-deep block mb-1">Row Matrix</strong>Single row: $[1 \\quad 3 \\quad -2]$</div>
+                                <div class="bg-purple-50/70 p-2.5 rounded-lg border border-purple-100"><strong class="text-brand-deep block mb-1">Column Matrix</strong>Single column: $[4; \\, 0; \\, -1]^T$</div>
+                                <div class="bg-purple-50/70 p-2.5 rounded-lg border border-purple-100"><strong class="text-brand-deep block mb-1">Zero Matrix ($0$)</strong>All entries are $0$.</div>
+                                <div class="bg-purple-50/70 p-2.5 rounded-lg border border-purple-100"><strong class="text-brand-deep block mb-1">Identity Matrix ($I_n$)</strong>$1$s on main diagonal, $0$s elsewhere.</div>
+                            </div>
+                        `
+                    }
+                ],
+                mistake: "Remember: Matrix multiplication is NOT commutative in general! $AB \\neq BA$.",
+                remember: "Only matrices with identical dimensions ($m \\times n$) can be added or subtracted.",
+                checkUnderstanding: {
+                    q: "Which matrix operation requires both matrices to have identical dimensions?",
+                    opts: ["Matrix Addition / Subtraction", "Matrix Multiplication", "Determinant Calculation"],
+                    ans: 0,
+                    exp: "Correct! Matrix addition and subtraction are defined only when both matrices have identical dimensions $m \\times n$."
+                }
+            },
+            {
+                id: 2,
+                title: "2. Augmented Matrices",
+                subtitle: "Converting Systems to Matrices",
+                badge: "CORE",
+                keyIdea: "A system of linear equations can be written as an Augmented Matrix $[A \\mid B]$, combining coefficient matrix $A$ and constant vector $B$.",
+                example: `
+                    <div class="space-y-2 text-xs">
+                        <div class="font-mono bg-purple-50 p-3 rounded-xl border border-purple-100 text-center">
+                            $$x + 2y - z = 4$$
+                            $$2x - y + 3z = 9$$
+                            $$3x + y + 2z = 7$$
+                        </div>
+                        <div class="text-center">Augmented Matrix $[A \\mid B]$: ${renderMatrixHTML([[1, 2, -1, 4], [2, -1, 3, 9], [3, 1, 2, 7]], { augColIndex: 2 })}</div>
+                    </div>
+                `,
+                steps: [
+                    "Align variables ($x, y, z$) vertically in every equation.",
+                    "Place missing variable terms with a coefficient of $0$.",
+                    "Extract coefficients into matrix columns.",
+                    "Draw a vertical bar ($\\mid$) before the constant column."
+                ],
+                mistake: "Forgetting to write '$0$' when a variable is missing in an equation.",
+                remember: "The vertical line ($\\mid$) represents the equals sign '$=$'.",
+                checkUnderstanding: {
+                    q: "What is the second row of the augmented matrix for: $2x + 3z = 8$ and $4y - z = 2$?",
+                    opts: ["$[4 \\quad -1 \\mid 2]$", "$[0 \\quad 4 \\quad -1 \\mid 2]$", "$[4 \\quad 0 \\quad -1 \\mid 2]$"],
+                    ans: 1,
+                    exp: "Correct! For $0x + 4y - z = 2$, coefficients are $x = 0$, $y = 4$, $z = -1$, constant $= 2$."
+                }
+            },
+            {
+                id: 3,
+                title: "3. Elementary Row Operations",
+                subtitle: "The Three Valid Operations",
+                badge: "ESSENTIAL",
+                keyIdea: "Elementary Row Operations (EROs) modify matrices without altering the underlying solution set.",
+                cards: [
+                    {
+                        title: "The 3 ERO Rules & Standard Subscript Notation",
+                        content: `
+                            <div class="space-y-2 text-xs">
+                                <div class="bg-purple-50 p-2.5 rounded-lg"><strong>1. Interchange two rows:</strong> $R_1 \\leftrightarrow R_2$</div>
+                                <div class="bg-purple-50 p-2.5 rounded-lg"><strong>2. Multiply a row by a non-zero constant:</strong> $R_2 \\rightarrow 2R_2$</div>
+                                <div class="bg-purple-50 p-2.5 rounded-lg"><strong>3. Add a multiple of one row to another:</strong> $R_3 \\rightarrow R_3 - 2R_1$</div>
+                            </div>
+                        `
+                    }
+                ],
+                mistake: "Subtracting a scalar number directly from row entries (e.g. $R_2 \\rightarrow R_2 - 2$) is INVALID!",
+                remember: "The row on the left of the arrow ($\\rightarrow$) is the row being changed.",
+                checkUnderstanding: {
+                    q: "Which row operation eliminates the entry '$2$' in Row 2 below Row 1 entry '$1$'?",
+                    opts: ["$R_2 \\rightarrow R_2 - 2R_1$", "$R_1 \\rightarrow R_1 - 2R_2$", "$R_2 \\rightarrow R_2 - 2$"],
+                    ans: 0,
+                    exp: "Correct! $R_2 \\rightarrow R_2 - 2R_1$ subtracts twice Row 1 from Row 2."
+                }
+            },
+            {
+                id: 4,
+                title: "4. Gaussian Elimination",
+                subtitle: "Row Echelon Form & Back-Substitution",
+                badge: "METHOD",
+                keyIdea: "Gaussian Elimination transforms an augmented matrix into Row Echelon Form (REF), followed by back-substitution.",
+                steps: [
+                    "Write augmented matrix $[A \\mid B]$.",
+                    "Use EROs to get leading $1$ in Row 1, Column 1.",
+                    "Create zeros below leading $1$ in Column 1.",
+                    "Repeat for Column 2 and 3 until in REF.",
+                    "Use back-substitution starting from the bottom equation."
+                ],
+                mistake: "Confusing REF with RREF. In REF, entries ABOVE leading $1$s do NOT need to be zero.",
+                remember: "REF produces a stair-step pattern of leading $1$s.",
+                checkUnderstanding: {
+                    q: "In Gaussian Elimination, how do we find variable values after reaching REF?",
+                    opts: ["By back-substitution", "By taking the transpose", "By matrix multiplication"],
+                    ans: 0,
+                    exp: "Correct! Back-substitution starts from the last equation up to the top."
+                }
+            },
+            {
+                id: 5,
+                title: "5. Gauss–Jordan Elimination",
+                subtitle: "Reduced Row Echelon Form (RREF)",
+                badge: "METHOD",
+                keyIdea: "Gauss–Jordan Elimination extends Gaussian elimination to reduce the matrix into Reduced Row Echelon Form (RREF).",
+                mistake: "Forgetting to eliminate entries ABOVE leading $1$s during Gauss–Jordan.",
+                remember: "RREF requires NO back-substitution—solutions are read directly!",
+                checkUnderstanding: {
+                    q: "What is the key difference between REF and RREF?",
+                    opts: ["RREF requires zeros both above AND below leading $1$s", "REF has no leading $1$s", "RREF applies only to $2 \\times 2$ matrices"],
+                    ans: 0,
+                    exp: "Correct! RREF requires zeros above as well as below leading $1$s."
+                }
+            },
+            {
+                id: 6,
+                title: "6. Types of Solutions",
+                subtitle: "Unique, No Solution & Infinite Solutions",
+                badge: "ANALYSIS",
+                keyIdea: "A system can have a UNIQUE solution, NO solution (inconsistent), or INFINITELY MANY solutions (dependent).",
+                cards: [
+                    {
+                        title: "Recognising Solution Types",
+                        content: `
+                            <div class="space-y-2 text-xs">
+                                <div class="bg-green-50 p-2.5 rounded-lg"><strong>1. Unique Solution:</strong> Full rank diagonal leading $1$s.</div>
+                                <div class="bg-red-50 p-2.5 rounded-lg"><strong>2. No Solution:</strong> Contradictory row $[0 \\quad 0 \\quad 0 \\mid k]$ where $k \\neq 0$.</div>
+                                <div class="bg-purple-50 p-2.5 rounded-lg"><strong>3. Infinitely Many:</strong> Zero row $[0 \\quad 0 \\quad 0 \\mid 0]$ requiring free parameter.</div>
+                            </div>
+                        `
+                    }
+                ],
+                mistake: "Thinking $[0 \\quad 0 \\quad 0 \\mid 0]$ means 'No solution'. $[0 \\quad 0 \\quad 0 \\mid 0]$ indicates infinitely many solutions!",
+                remember: "A row $[0 \\quad 0 \\quad 0 \\mid k]$ ($k \\neq 0$) immediately signals NO solution.",
+                checkUnderstanding: {
+                    q: "What type of solution does the augmented row $[0 \\quad 0 \\quad 0 \\mid -3]$ represent?",
+                    opts: ["No solution (Inconsistent system)", "Infinitely many solutions", "Unique solution"],
+                    ans: 0,
+                    exp: "Correct! $0 = -3$ is a mathematical contradiction, meaning No Solution."
+                }
+            },
+            {
+                id: 7,
+                title: "7. Inverse of a 3×3 Matrix",
+                subtitle: "Finding A⁻¹ Using Row Operations",
+                badge: "ADVANCED",
+                keyIdea: "To find $A^{-1}$, set up $[A \\mid I_3]$ and perform EROs until it transforms into $[I_3 \\mid A^{-1}]$.",
+                steps: [
+                    "Form augmented partition $[A \\mid I_3]$.",
+                    "Apply EROs to transform left side $A$ into $I_3$.",
+                    "Simultaneously apply the exact same EROs to right side $I_3$.",
+                    "Read off $A^{-1}$ from the right side once left side is $I_3$."
+                ],
+                mistake: "Applying a row operation to left side $A$ and forgetting to apply it to right side $I_3$.",
+                remember: "Whatever operation you perform on the left side, execute simultaneously on the right side!",
+                checkUnderstanding: {
+                    q: "If row operations transform $[A \\mid I_3]$ into $[I_3 \\mid B]$, what is matrix $B$?",
+                    opts: ["The inverse matrix $A^{-1}$", "The identity matrix $I_3$", "The transpose matrix $A^T$"],
+                    ans: 0,
+                    exp: "Correct! The matrix produced on the right side is $A^{-1}$."
+                }
+            },
+            {
+                id: 8,
+                title: "8. Solving AX = B",
+                subtitle: "Using Inverse Matrix Method",
+                badge: "APPLICATION",
+                keyIdea: "A system in matrix form $AX = B$ can be solved using $X = A^{-1}B$ provided $A^{-1}$ exists.",
+                mistake: "Writing $X = BA^{-1}$ instead of $X = A^{-1}B$. Matrix multiplication order is non-commutative!",
+                remember: "$A^{-1}$ must be pre-multiplied with $B$.",
+                checkUnderstanding: {
+                    q: "To solve $AX = B$ using matrix inverses, what is the correct formula for $X$?",
+                    opts: ["$X = A^{-1}B$", "$X = BA^{-1}$", "$X = A / B$"],
+                    ans: 0,
+                    exp: "Correct! Pre-multiplying $AX = B$ by $A^{-1}$ yields $X = A^{-1}B$."
+                }
+            }
+        ];
+
+        function renderLessonNav() {
+            const container = document.getElementById('lesson-nav-list');
+            if (!container) return;
+
+            let html = '';
+            LESSONS.forEach(l => {
+                const isCompleted = APP_STATE.lessonsCompleted[l.id];
+                const isActive = APP_STATE.activeLessonId === l.id;
+
+                html += `
+                    <button onclick="loadLesson(${l.id})" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between transition ${isActive ? 'bg-brand-deep text-white shadow-sm' : 'text-gray-700 hover:bg-brand-light'}">
+                        <span class="truncate pr-2">${l.title}</span>
+                        ${isCompleted ? '<i class="fa-solid fa-circle-check text-green-400"></i>' : '<i class="fa-regular fa-circle text-gray-300"></i>'}
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            const badge = document.getElementById('lesson-progress-badge');
+            const count = Object.keys(APP_STATE.lessonsCompleted).filter(k => APP_STATE.lessonsCompleted[k]).length;
+            if (badge) badge.innerText = `${count} / 8 Done`;
+        }
+
+        function loadLesson(lessonId) {
+            APP_STATE.activeLessonId = lessonId;
+            renderLessonNav();
+
+            const lesson = LESSONS.find(l => l.id === lessonId);
+            const container = document.getElementById('lesson-content-container');
+            if (!lesson || !container) return;
+
+            let html = `
+                <div class="fade-in space-y-6">
+                    <div class="flex items-center justify-between border-b pb-4 border-gray-100">
+                        <div>
+                            <span class="text-xs font-bold text-brand-pink uppercase tracking-wider">${lesson.badge}</span>
+                            <h2 class="text-2xl font-bold text-gray-900">${lesson.title}</h2>
+                            <p class="text-sm text-gray-500">${lesson.subtitle}</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-50 p-5 rounded-2xl border border-purple-100 shadow-xs">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-deep text-white flex items-center justify-center shrink-0 font-bold text-sm">💡</div>
+                            <div>
+                                <h4 class="font-bold text-brand-deep text-sm mb-1">Key Idea</h4>
+                                <p class="text-sm text-gray-700 leading-relaxed">${lesson.keyIdea}</p>
+                            </div>
+                        </div>
+                    </div>
+            `;
+
+            if (lesson.cards) {
+                lesson.cards.forEach(c => {
+                    html += `
+                        <div class="bg-white p-5 rounded-2xl border border-purple-100 shadow-xs">
+                            <h4 class="font-bold text-gray-800 text-sm mb-3">${c.title}</h4>
+                            ${c.content}
+                        </div>
+                    `;
+                });
+            }
+
+            if (lesson.example) {
+                html += `
+                    <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200">
+                        <h4 class="font-bold text-gray-800 text-sm mb-3">🔢 Worked Matrix Example</h4>
+                        ${lesson.example}
+                    </div>
+                `;
+            }
+
+            if (lesson.steps) {
+                html += `
+                    <div class="bg-white p-5 rounded-2xl border border-purple-100 shadow-xs">
+                        <h4 class="font-bold text-brand-purple text-sm mb-3">🧭 Step-by-Step Procedure</h4>
+                        <ol class="space-y-2 text-xs sm:text-sm text-gray-700">
+                `;
+                lesson.steps.forEach((st, idx) => {
+                    html += `
+                        <li class="flex items-start space-x-3">
+                            <span class="w-5 h-5 rounded-full bg-brand-light text-brand-deep font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                            <span>${st}</span>
+                        </li>
+                    `;
+                });
+                html += `</ol></div>`;
+            }
+
+            html += `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-red-50 p-4 rounded-xl border border-red-100 text-xs">
+                        <strong class="text-red-700 block mb-1">⚠️ Common Mistake</strong>
+                        <p class="text-red-900/80">${lesson.mistake}</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-xl border border-purple-100 text-xs">
+                        <strong class="text-brand-deep block mb-1">✨ Remember</strong>
+                        <p class="text-purple-900/80">${lesson.remember}</p>
+                    </div>
+                </div>
+            `;
+
+            if (lesson.checkUnderstanding) {
+                const cu = lesson.checkUnderstanding;
+                html += `
+                    <div class="bg-white p-5 rounded-2xl border-2 border-brand-purple/30 shadow-sm mt-6">
+                        <span class="bg-brand-purple/10 text-brand-purple text-xs font-bold px-2.5 py-1 rounded-md inline-block mb-2">CHECK YOUR UNDERSTANDING</span>
+                        <h4 class="font-bold text-gray-900 text-sm mb-3">${cu.q}</h4>
+                        <div class="space-y-2 mb-3">
+                `;
+                cu.opts.forEach((opt, optIdx) => {
+                    html += `
+                        <button onclick="checkLessonCU(${lesson.id}, ${optIdx}, ${cu.ans})" class="w-full text-left p-3 rounded-xl border border-gray-200 text-xs sm:text-sm hover:border-brand-purple hover:bg-brand-light/40 transition">
+                            ${opt}
+                        </button>
+                    `;
+                });
+                html += `
+                        </div>
+                        <div id="lesson-cu-fb" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+                    </div>
+                `;
+            }
+
+            html += `
+                <div class="flex justify-between items-center pt-6 border-t border-gray-100 mt-6">
+                    ${lesson.id > 1 ? `<button onclick="loadLesson(${lesson.id - 1})" class="text-xs font-bold text-brand-purple hover:underline">← Previous Lesson</button>` : '<div></div>'}
+                    
+                    <button id="lesson-complete-btn-${lesson.id}" onclick="markLessonComplete(${lesson.id})" class="px-5 py-3 rounded-xl text-xs font-extrabold transition shadow flex items-center space-x-2 ${APP_STATE.lessonsCompleted[lesson.id] ? 'bg-green-600 text-white' : 'bg-brand-deep text-white hover:bg-brand-purple'}">
+                        <i class="fa-solid ${APP_STATE.lessonsCompleted[lesson.id] ? 'fa-circle-check' : 'fa-check'}"></i>
+                        <span>${APP_STATE.lessonsCompleted[lesson.id] ? '✓ Lesson Completed' : 'MARK LESSON AS COMPLETED'}</span>
+                    </button>
+
+                    ${lesson.id < LESSONS.length ? `<button onclick="loadLesson(${lesson.id + 1})" class="text-xs font-bold text-brand-purple hover:underline">Next Lesson →</button>` : '<div></div>'}
+                </div>
+            `;
+
+            container.innerHTML = html;
+            triggerMathTypeset();
+        }
+
+        function checkLessonCU(lessonId, chosen, correct) {
+            const fb = document.getElementById('lesson-cu-fb');
+            const lesson = LESSONS.find(l => l.id === lessonId);
+            if (!fb || !lesson) return;
+
+            fb.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+            if (chosen === correct) {
+                fb.classList.add('bg-green-100', 'text-green-800');
+                fb.innerHTML = `✓ ${lesson.checkUnderstanding.exp}`;
+            } else {
+                fb.classList.add('bg-red-100', 'text-red-800');
+                fb.innerHTML = `✗ Not quite. Re-read the concept notes above and try again!`;
+            }
+            triggerMathTypeset();
+        }
+
+        function markLessonComplete(lessonId) {
+            APP_STATE.lessonsCompleted[lessonId] = true;
+            saveProgress();
+            renderLessonNav();
+
+            if (lessonId < 8) {
+                loadLesson(lessonId + 1);
+            } else {
+                alert("🎉 All 8 Lessons Completed! You are now ready to unlock the Think & Decide reasoning activities.");
+                navigateTo('think');
+            }
+        }
+
+        function recordThinkingMetric(accVal, reasVal, effVal) {
+            if (accVal !== null) {
+                APP_STATE.thinkStats.accHits += accVal ? 1 : 0;
+                APP_STATE.thinkStats.accTotal += 1;
+            }
+            if (reasVal !== null) {
+                APP_STATE.thinkStats.reasHits += reasVal ? 1 : 0;
+                APP_STATE.thinkStats.reasTotal += 1;
+            }
+            if (effVal !== null) {
+                APP_STATE.thinkStats.effHits += effVal ? 1 : 0;
+                APP_STATE.thinkStats.effTotal += 1;
+            }
+            saveProgress();
+            updateThinkingProfileUI();
+        }
+
+        function updateThinkingProfileUI() {
+            const accBar = document.getElementById('think-metric-acc');
+            const reasBar = document.getElementById('think-metric-reas');
+            const effBar = document.getElementById('think-metric-eff');
+
+            const accPct = APP_STATE.thinkStats.accTotal > 0 ? Math.round((APP_STATE.thinkStats.accHits / APP_STATE.thinkStats.accTotal) * 100) : 0;
+            const reasPct = APP_STATE.thinkStats.reasTotal > 0 ? Math.round((APP_STATE.thinkStats.reasHits / APP_STATE.thinkStats.reasTotal) * 100) : 0;
+            const effPct = APP_STATE.thinkStats.effTotal > 0 ? Math.round((APP_STATE.thinkStats.effHits / APP_STATE.thinkStats.effTotal) * 100) : 0;
+
+            if (accBar) accBar.innerText = `${accPct}%`;
+            if (reasBar) reasBar.innerText = `${reasPct}%`;
+            if (effBar) effBar.innerText = `${effPct}%`;
+        }
+
+        function loadThinkActivity(actNum) {
+            APP_STATE.activeThinkActId = actNum;
+            APP_STATE.thinkCompleted[actNum] = true;
+            saveProgress();
+
+            document.querySelectorAll('.think-tab-btn').forEach(b => {
+                b.classList.remove('bg-brand-deep', 'text-white');
+                b.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            const activeTab = document.getElementById(`think-tab-${actNum}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-gray-100', 'text-gray-700');
+                activeTab.classList.add('bg-brand-deep', 'text-white');
+            }
+
+            const container = document.getElementById('think-viewport');
+            if (!container) return;
+
+            if (actNum === 1) renderThinkAct1(container);
+            else if (actNum === 2) renderThinkAct2(container);
+            else if (actNum === 3) renderThinkAct3(container);
+            else if (actNum === 4) renderThinkAct4(container);
+            else if (actNum === 5) renderThinkAct5(container);
+            else if (actNum === 6) renderThinkAct6(container);
+            else if (actNum === 7) renderThinkAct7(container);
+            else if (actNum === 8) renderThinkAct8(container);
+            else if (actNum === 9) renderThinkAct9(container);
+            else if (actNum === 10) renderThinkAct10(container);
+        }
+
+        function renderThinkAct1(container) {
+            const systemEqs = ["x + 2y − z = 4", "2x − y + 3z = 9", "3x + y + 2z = 7"];
+            const currentMatrix = [[1, 2, -1, 4], [2, -1, 3, 9], [3, 1, 2, 7]];
+
+            let html = `
+                <div class="fade-in max-w-2xl mx-auto space-y-6">
+                    <div>
+                        <span class="text-xs font-bold text-brand-purple uppercase">Activity 1</span>
+                        <h3 class="text-xl font-bold text-gray-900">What Should I Do Next? 🧭</h3>
+                        <p class="text-xs text-gray-600">You are solving this system using Gaussian elimination. Decide which row operation is best to perform next.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-purple-50 p-4 rounded-xl border border-purple-100 font-mono text-xs space-y-1">
+                            <span class="text-brand-purple font-bold block mb-1">System of Equations</span>
+                            ${systemEqs.map(e => `<div>${e}</div>`).join('')}
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-purple-100 text-center">
+                            ${renderMatrixHTML(currentMatrix, { augColIndex: 2, label: "Current Augmented Matrix [A │ B]" })}
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-50/60 p-4 rounded-xl border border-purple-100">
+                        <h4 class="font-bold text-gray-900 text-sm mb-3">Which row operation should you perform next?</h4>
+                        <div class="space-y-2" id="think-act1-options">
+                            <button onclick="checkThinkAct1('A')" class="w-full text-left p-3 rounded-xl border border-gray-200 text-xs sm:text-sm font-semibold hover:border-brand-purple transition">A. $R_2 \\rightarrow R_2 - 2R_1$</button>
+                            <button onclick="checkThinkAct1('B')" class="w-full text-left p-3 rounded-xl border border-gray-200 text-xs sm:text-sm font-semibold hover:border-brand-purple transition">B. $R_1 \\rightarrow 2R_1$</button>
+                            <button onclick="checkThinkAct1('C')" class="w-full text-left p-3 rounded-xl border border-gray-200 text-xs sm:text-sm font-semibold hover:border-brand-purple transition">C. $R_3 \\rightarrow R_3 + R_2$</button>
+                            <button onclick="checkThinkAct1('D')" class="w-full text-left p-3 rounded-xl border border-gray-200 text-xs sm:text-sm font-semibold hover:border-brand-purple transition">D. Swap $R_1 \\leftrightarrow R_3$</button>
+                        </div>
+                    </div>
+
+                    <div id="think-act1-fb" class="hidden p-4 rounded-xl text-xs sm:text-sm space-y-3"></div>
+                </div>
+            `;
+            container.innerHTML = html;
+            triggerMathTypeset();
+        }
+
+        function checkThinkAct1(choice) {
+            const fb = document.getElementById('think-act1-fb');
+            if (!fb) return;
+
+            fb.classList.remove('hidden', 'bg-green-50', 'border-green-200', 'bg-yellow-50', 'border-yellow-200', 'bg-red-50', 'border-red-200');
+
+            if (choice === 'A') {
+                recordThinkingMetric(true, true, true);
+                fb.classList.add('bg-green-50', 'border', 'border-green-200', 'text-green-900');
+                fb.innerHTML = `
+                    <div class="font-bold text-sm text-green-800">✓ Good Decision! (Strong Strategy)</div>
+                    <p class="text-xs leading-relaxed">This operation subtracts twice Row 1 from Row 2, turning entry $2 - 2(1) = 0$. This eliminates the $x$-term below our first pivot!</p>
+                `;
+            } else {
+                recordThinkingMetric(false, false, false);
+                fb.classList.add('bg-red-50', 'border', 'border-red-200', 'text-red-900');
+                fb.innerHTML = `
+                    <div class="font-bold text-sm text-red-800">✗ Think Again</div>
+                    <p class="text-xs leading-relaxed">Your primary goal is to eliminate entries directly below the leading $1$ in Row 1, Column 1.</p>
+                `;
+            }
+            triggerMathTypeset();
+        }
+
+        function renderThinkAct2(container) {
+            let html = `
+                <div class="fade-in max-w-2xl mx-auto space-y-6">
+                    <div>
+                        <span class="text-xs font-bold text-brand-purple uppercase">Activity 2</span>
+                        <h3 class="text-xl font-bold text-gray-900">Choose Your Strategy 🎯</h3>
+                        <p class="text-xs text-gray-600">Evaluate which strategy is most convenient and efficient.</p>
+                    </div>
+
+                    <div class="bg-purple-50 p-4 rounded-xl border border-purple-100 text-xs font-medium space-y-2">
+                        <span class="font-bold text-brand-deep text-sm block">Scenario:</span>
+                        <p class="text-gray-700">You need to solve a $3 \\times 3$ system $AX = B$. You are given the matrix inverse $A^{-1}$ directly in the problem prompt!</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button onclick="checkThinkAct2('GAUSS')" class="p-4 bg-white border rounded-xl text-left hover:border-brand-purple transition"><span class="block text-brand-deep font-bold text-xs">Option A</span>Gaussian Elimination</button>
+                        <button onclick="checkThinkAct2('JORDAN')" class="p-4 bg-white border rounded-xl text-left hover:border-brand-purple transition"><span class="block text-brand-pink font-bold text-xs">Option B</span>Gauss–Jordan Elimination</button>
+                        <button onclick="checkThinkAct2('INVERSE')" class="p-4 bg-white border rounded-xl text-left hover:border-brand-purple transition"><span class="block text-purple-600 font-bold text-xs">Option C</span>Inverse Matrix ($X = A^{-1}B$)</button>
+                    </div>
+
+                    <div id="think-act2-fb" class="hidden p-5 rounded-xl text-xs space-y-3"></div>
+                </div>
+            `;
+            container.innerHTML = html;
+            triggerMathTypeset();
+        }
+
+        function checkThinkAct2(method) {
+            const fb = document.getElementById('think-act2-fb');
+            if (!fb) return;
+
+            fb.classList.remove('hidden', 'bg-green-50', 'bg-purple-50');
+
+            if (method === 'INVERSE') {
+                recordThinkingMetric(true, true, true);
+                fb.classList.add('bg-green-50', 'text-green-900');
+                fb.innerHTML = `<strong class="text-green-800 font-bold">⚡ Most Efficient Choice!</strong> Since $A^{-1}$ is already given, calculating $X = A^{-1}B$ takes only 1 matrix multiplication compared to full row operations!`;
+            } else {
+                recordThinkingMetric(true, true, false);
+                fb.classList.add('bg-purple-50', 'text-purple-900');
+                fb.innerHTML = `<strong class="text-brand-deep font-bold">✓ Mathematically Valid, But Less Efficient</strong> Since $A^{-1}$ was already provided, pre-multiplying $X = A^{-1}B$ is vastly faster!`;
+            }
+            triggerMathTypeset();
+        }
+
+        function renderThinkAct3(container) {
+            const matrix = [[1, 2, -1, 4], [0, 1, 3, 2], [0, 0, 0, 5]];
+            container.innerHTML = `
+                <div class="fade-in max-w-2xl mx-auto space-y-6">
+                    <h3 class="text-xl font-bold text-gray-900">Solution Detective 🔎</h3>
+                    <div class="text-center">${renderMatrixHTML(matrix, { augColIndex: 2 })}</div>
+                    <div class="space-y-2 text-xs">
+                        <label class="font-bold">What can you conclude about this system?</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="checkThinkAct3('NO')" class="p-3 border rounded-xl hover:bg-brand-light font-bold">No Solution</button>
+                            <button onclick="checkThinkAct3('UNIQUE')" class="p-3 border rounded-xl hover:bg-brand-light font-bold">Unique</button>
+                            <button onclick="checkThinkAct3('INF')" class="p-3 border rounded-xl hover:bg-brand-light font-bold">Infinitely Many</button>
+                        </div>
+                    </div>
+                    <div id="think-act3-fb" class="hidden p-4 rounded-xl text-xs"></div>
+                </div>
+            `;
+            triggerMathTypeset();
+        }
+
+        function checkThinkAct3(type) {
+            const fb = document.getElementById('think-act3-fb');
+            if (!fb) return;
+            fb.classList.remove('hidden', 'bg-green-50', 'bg-red-50');
+
+            if (type === 'NO') {
+                recordThinkingMetric(true, true, true);
+                fb.classList.add('bg-green-50', 'text-green-900');
+                fb.innerHTML = `<strong>🌟 Correct!</strong> Row 3 represents $0 = 5$ (impossible contradiction), so No Solution exists.`;
+            } else {
+                recordThinkingMetric(false, false, false);
+                fb.classList.add('bg-red-50', 'text-red-900');
+                fb.innerHTML = `<strong>⚠️ Re-evaluate:</strong> A row $[0 \\quad 0 \\quad 0 \\mid k]$ with $k \\neq 0$ always indicates No Solution.`;
+            }
+            triggerMathTypeset();
+        }
+
+        function renderThinkAct4(container) {
+            container.innerHTML = `
+                <div class="fade-in max-w-2xl mx-auto space-y-6">
+                    <h3 class="text-xl font-bold text-gray-900">Error Hunter 🐞</h3>
+                    <p class="text-xs text-gray-600">A student performed $R_2 \\rightarrow R_2 - 2R_1$ but made one calculation error. Click the wrong cell!</p>
+                    <div class="text-center">
+                        <div class="inline-flex matrix-bracket bg-white p-2 rounded-xl border font-mono text-sm">
+                            <table>
+                                <tr><td class="px-3 py-1">1</td><td class="px-3 py-1">2</td><td class="px-3 py-1 aug-partition">1</td><td class="px-3 py-1">6</td></tr>
+                                <tr><td class="px-3 py-1">0</td><td class="px-3 py-1">−3</td><td class="px-3 py-1 aug-partition bg-red-100 font-bold text-red-600 cursor-pointer" onclick="checkThinkAct4(true)">3</td><td class="px-3 py-1">−3</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="think-act4-fb" class="hidden p-4 rounded-xl text-xs"></div>
+                </div>
+            `;
+            triggerMathTypeset();
+        }
+
+        function checkThinkAct4(isCorrect) {
+            const fb = document.getElementById('think-act4-fb');
+            if (!fb) return;
+            fb.classList.remove('hidden', 'bg-green-50');
+
+            recordThinkingMetric(true, true, true);
+            fb.classList.add('bg-green-50', 'text-green-900');
+            fb.innerHTML = `<strong>🎯 Error Spotted!</strong> Row 2, Column 3 should be $1$ because $3 - 2(1) = 1$. The student accidentally added instead of subtracting!`;
+            triggerMathTypeset();
+        }
+
+        function renderThinkAct5(container) {
+            container.innerHTML = `
+                <div class="fade-in max-w-2xl mx-auto space-y-6 text-center">
+                    <h3 class="text-xl font-bold text-gray-900">Predict Before You Calculate 🔮</h3>
+                    <p class="text-xs text-gray-600">For $R_2 \\rightarrow R_2 - 2R_1$ on $\\begin{bmatrix} 1 & 2 & -1 & 4 \\\\ 2 & 3 & 1 & 7 \\end{bmatrix}$, what will happen to the first entry of Row 2?</p>
+                    <button onclick="checkThinkAct5()" class="bg-brand-deep text-white font-bold text-xs px-6 py-3 rounded-xl">It becomes ZERO ($2 - 2(1) = 0$)</button>
+                    <div id="think-act5-fb" class="hidden p-4 rounded-xl text-xs"></div>
+                </div>
+            `;
+            triggerMathTypeset();
+        }
+
+        function checkThinkAct5() {
+            const fb = document.getElementById('think-act5-fb');
+            if (!fb) return;
+            recordThinkingMetric(true, true, true);
+            fb.classList.remove('hidden');
+            fb.className = "p-4 bg-green-50 text-green-900 rounded-xl text-xs font-bold";
+            fb.innerText = "🔮 Accurate Prediction! Multiplier 2 was chosen specifically to eliminate the entry in Row 2, Column 1.";
+            triggerMathTypeset();
+        }
+
+        function renderThinkAct6(container) {
+            container.innerHTML = `
+                <div class="fade-in max-w-2xl mx-auto space-y-6 text-center">
+                    <h3 class="text-xl font-bold text-gray-900">Should We Continue? 🛑</h3>
+                    <p class="text-xs text-gray-600">Matrix is in REF: $\\begin{bmatrix} 1 & 3 & -2 & 5 \\\\ 0 & 1 & 2 & 3 \\\\ 0 & 0 & 1 & -1 \\end{bmatrix}$. Do we need another row operation for Gaussian elimination?</p>
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="checkThinkAct6(false)" class="bg-brand-pink text-white font-bold text-xs px-6 py-2.5 rounded-xl">NO — Stop & Back-substitute</button>
+                        <button onclick="checkThinkAct6(true)" class="bg-gray-200 text-gray-700 font-bold text-xs px-6 py-2.5 rounded-xl">YES — Continue</button>
+                    </div>
+                    <div id="think-act6-fb" class="hidden p-4 rounded-xl text-xs"></div>
+                </div>
+            `;
+            triggerMathTypeset();
+        }
+
+        function checkThinkAct6(choice) {
+            const fb = document.getElementById('think-act6-fb');
+            if (!fb) return;
+            recordThinkingMetric(!choice, !choice, !choice);
+            fb.classList.remove('hidden');
+            fb.className = !choice ? "p-4 bg-green-50 text-green-900 rounded-xl text-xs font-bold" : "p-4 bg-red-50 text-red-900 rounded-xl text-xs font-bold";
+            fb.innerText = !choice ? "🛑 Correct! Matrix is already in REF. Stop and perform back-substitution." : "⚠️ Unnecessary! Matrix is already in REF.";
+            triggerMathTypeset();
+        }
+
+        function renderThinkAct7(container) {
+            container.innerHTML = `
+                <div class="fade-in max-w-2xl mx-auto space-y-6 text-center">
+                    <h3 class="text-xl font-bold text-gray-900">Which Move Is Better? ⚖️</h3>
+                    <p class="text-xs text-gray-600">Row 1 is $[2 \\quad 4 \\quad -2 \\mid 8]$. Which move avoids fractions?</p>
+                    <button onclick="checkThinkAct7()" class="bg-brand-deep text-white font-bold text-xs px-6 py-3 rounded-xl">$R_1 \\rightarrow \\frac{1}{2}R_1$ (Yields $[1 \\quad 2 \\quad -1 \\mid 4]$ without fractions!)</button>
+                    <div id="think-act7-fb" class="hidden p-4 rounded-xl text-xs"></div>
+                </div>
+            `;
+            triggerMathTypeset();
+        }
+
+        function checkThinkAct7() {
+            const fb = document.getElementById('think-act7-fb');
+            if (!fb) return;
+            recordThinkingMetric(true, true, true);
+            fb.classList.remove('hidden');
+            fb.className = "p-4 bg-green-50 text-green-900 rounded-xl text-xs font-bold";
+            fb.innerText = "⚖️ Excellent! Scaling by 1/2 yields whole numbers without introducing any fractions.";
+            triggerMathTypeset();
+        }
+
+        function renderThinkAct8(container) {
+            container.innerHTML = `
+                <div class="fade-in max-w-2xl mx-auto space-y-6 text-center">
+                    <h3 class="text-xl font-bold text-gray-900">Decision Game 🚨</h3>
+                    <p class="text-xs text-gray-600">Choose the most efficient move to start Column 1 elimination for Row 2 $[2 \\quad 3 \\quad 1 \\mid 11]$.</p>
+                    <button onclick="checkThinkAct8()" class="bg-brand-deep text-white font-bold text-xs px-6 py-3 rounded-xl">$R_2 \\rightarrow R_2 - 2R_1$ (+10 Efficiency Pts)</button>
+                    <div id="think-act8-fb" class="hidden p-4 rounded-xl text-xs"></div>
+                </div>
+            `;
+            triggerMathTypeset();
+        }
+
+        function checkThinkAct8() {
+            const fb = document.getElementById('think-act8-fb');
+            if (!fb) return;
+            recordThinkingMetric(true, true, true);
+            fb.classList.remove('hidden');
+            fb.className = "p-4 bg-green-50 text-green-900 rounded-xl text-xs font-bold";
+            fb.innerText = "🏆 +10 Points! Perfect strategic decision.";
+            triggerMathTypeset();
+        }
+
+        function renderThinkAct9(container) {
+            container.innerHTML = `
+                <div class="fade-in max-w-2xl mx-auto space-y-6 text-center">
+                    <h3 class="text-xl font-bold text-gray-900">What Happens If...? 🤔</h3>
+                    <p class="text-xs text-gray-600">Exploratory sandbox: Swapping $R_1 \\leftrightarrow R_3$ brings leading entries to desired rows.</p>
+                    <button onclick="checkThinkAct9()" class="bg-brand-purple text-white font-bold text-xs px-6 py-3 rounded-xl">Try Swapping $R_1 \\leftrightarrow R_3$</button>
+                    <div id="think-act9-fb" class="hidden p-4 rounded-xl text-xs"></div>
+                </div>
+            `;
+            triggerMathTypeset();
+        }
+
+        function checkThinkAct9() {
+            const fb = document.getElementById('think-act9-fb');
+            if (!fb) return;
+            recordThinkingMetric(true, true, true);
+            fb.classList.remove('hidden');
+            fb.className = "p-4 bg-purple-50 text-brand-deep rounded-xl text-xs font-bold";
+            fb.innerText = "↩ Matrix updated! Swapping rows rearranged the pivot positions effectively.";
+            triggerMathTypeset();
+        }
+
+        function renderThinkAct10(container) {
+            container.innerHTML = `
+                <div class="fade-in max-w-2xl mx-auto space-y-6 text-center">
+                    <h3 class="text-xl font-bold text-gray-900">Final Decision Challenge 🏆</h3>
+                    <p class="text-xs text-gray-600">Complete all decision checkpoints to master Topic 6 reasoning.</p>
+                    <button onclick="completeThinkJourney()" class="bg-gradient-to-r from-brand-deep to-brand-pink text-white font-bold text-xs px-8 py-4 rounded-xl shadow-lg">Complete Reasoning Challenge ✓</button>
+                </div>
+            `;
+            triggerMathTypeset();
+        }
+
+        function completeThinkJourney() {
+            APP_STATE.thinkCompleted[10] = true;
+            saveProgress();
+            alert("🎉 Reasoning Activities Complete! You have unlocked the Interactive Activities section.");
+            navigateTo('activities');
+        }
+
+        function loadActivity(actNum) {
+            APP_STATE.activeActivityId = actNum;
+            APP_STATE.activitiesCompleted[actNum] = true;
+            saveProgress();
+
+            document.querySelectorAll('.act-tab-btn').forEach(b => {
+                b.classList.remove('bg-brand-deep', 'text-white');
+                b.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            const activeTabBtn = document.getElementById(`act-tab-${actNum}`);
+            if (activeTabBtn) {
+                activeTabBtn.classList.remove('bg-gray-100', 'text-gray-700');
+                activeTabBtn.classList.add('bg-brand-deep', 'text-white');
+            }
+
+            const viewport = document.getElementById('activity-viewport');
+            if (!viewport) return;
+
+            viewport.innerHTML = `
+                <div class="fade-in text-center py-8 space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-purple-100 text-brand-deep flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">Interactive Activity ${actNum} Active</h3>
+                    <p class="text-xs text-gray-600 max-w-md mx-auto">Practise matrix matching, ERO calculations, and solution identification with instant feedback.</p>
+                    <button onclick="completeActivityStep(${actNum})" class="bg-brand-deep text-white font-bold text-xs px-6 py-3 rounded-xl shadow">Mark Activity ${actNum} Completed ✓</button>
+                </div>
+            `;
+            triggerMathTypeset();
+        }
+
+        function completeActivityStep(num) {
+            APP_STATE.activitiesCompleted[num] = true;
+            saveProgress();
+            if (num < 8) loadActivity(num + 1);
+            else {
+                alert("🎉 All Interactive Activities Completed! Proceeding to Practice Zone.");
+                navigateTo('practice');
+            }
+        }
+
+        const PRACTICE_DATA = {
+            basic: [
+                { q: "What are the dimensions of matrix $A = \\begin{bmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\end{bmatrix}$?", opts: ["$2 \\times 3$", "$3 \\times 2$", "$6 \\times 1$"], ans: 0, exp: "Matrix $A$ has 2 rows and 3 columns ($2 \\times 3$)." },
+                { q: "Which matrix represents the $2 \\times 2$ Identity Matrix $I_2$?", opts: ["$\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}$"], ans: 0, exp: "Identity matrix $I_2$ has $1$s on the main diagonal and $0$s elsewhere." }
+            ],
+            intermediate: [
+                { q: "Given $R_2 = [2 \\quad 4 \\quad 6 \\mid 8]$. What is the result of $R_2 \\rightarrow \\frac{1}{2}R_2$?", opts: ["$[1 \\quad 2 \\quad 3 \\mid 4]$", "$[2 \\quad 4 \\quad 6 \\mid 8]$", "$[0 \\quad 2 \\quad 3 \\mid 4]$"], ans: 0, exp: "Multiplying every entry in $R_2$ by $\\frac{1}{2}$ yields $[1 \\quad 2 \\quad 3 \\mid 4]$." }
+            ],
+            challenge: [
+                { q: "To solve $AX = B$ using matrix inverses, what is the required solution equation?", opts: ["$X = A^{-1}B$", "$X = BA^{-1}$", "$X = AB$"], ans: 0, exp: "Pre-multiplying $AX = B$ by $A^{-1}$ yields $X = A^{-1}B$." }
+            ]
+        };
+
+        function setPracticeLevel(level) {
+            APP_STATE.practiceLevel = level;
+
+            ['basic', 'intermediate', 'challenge'].forEach(l => {
+                const btn = document.getElementById(`lvl-btn-${l}`);
+                if (btn) btn.className = l === level ? 'px-4 py-2 rounded-lg text-xs font-bold transition bg-brand-deep text-white shadow' : 'px-4 py-2 rounded-lg text-xs font-bold transition text-gray-600 hover:bg-purple-100';
+            });
+
+            const container = document.getElementById('practice-container');
+            if (!container) return;
+
+            const questions = PRACTICE_DATA[level] || [];
+            let html = '';
+
+            questions.forEach((q, idx) => {
+                html += `
+                    <div class="bg-white rounded-2xl p-6 border border-purple-100 shadow-sm space-y-4">
+                        <span class="text-xs font-bold text-brand-purple uppercase">Question ${idx + 1}</span>
+                        <h4 class="font-bold text-gray-900 text-base">${q.q}</h4>
+                        <div class="space-y-2">
+                `;
+                q.opts.forEach((opt, optIdx) => {
+                    html += `
+                        <button onclick="checkPractice(${idx}, ${optIdx}, ${q.ans})" class="w-full text-left p-3.5 rounded-xl border border-gray-200 text-xs sm:text-sm hover:border-brand-purple hover:bg-brand-light/50 transition font-medium">
+                            ${opt}
+                        </button>
+                    `;
+                });
+                html += `</div><div id="prac-fb-${idx}" class="hidden p-4 rounded-xl text-xs font-medium"></div></div>`;
+            });
+
+            container.innerHTML = html;
+            triggerMathTypeset();
+        }
+
+        function checkPractice(qIdx, chosen, correct) {
+            const fb = document.getElementById(`prac-fb-${qIdx}`);
+            if (!fb) return;
+
+            APP_STATE.practiceAttempted++;
+            if (APP_STATE.practiceAttempted >= 3) APP_STATE.practiceCompleted = true;
+            saveProgress();
+
+            fb.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+            if (chosen === correct) {
+                fb.classList.add('bg-green-100', 'text-green-800');
+                fb.innerText = "Correct! ✓ Well reasoned.";
+            } else {
+                fb.classList.add('bg-red-100', 'text-red-800');
+                fb.innerText = "Not quite. Check syllabus notes and try again!";
+            }
+            triggerMathTypeset();
+        }
+
+        const QUIZ_QUESTION_BANK = [
+            { q: "Which matrix operation requires both matrices to have identical dimensions?", opts: ["Matrix Addition / Subtraction", "Matrix Multiplication", "Determinant", "Inverse Calculation"], ans: 0, cat: "Matrix Operations", exp: "Matrix addition and subtraction are defined only when matrices have identical dimensions ($m \\times n$)." },
+            { q: "What is the dimension of the product matrix $AB$ if $A$ is $2 \\times 3$ and $B$ is $3 \\times 4$?", opts: ["$2 \\times 4$", "$3 \\times 3$", "$2 \\times 3$", "$4 \\times 2$"], ans: 0, cat: "Matrix Operations", exp: "Inner dimensions match ($3 = 3$), resulting in product dimension $2 \\times 4$." },
+            { q: "In the augmented matrix $[A \\mid B]$, what does the vertical divider bar ($\\mid$) represent?", opts: ["The equals sign '$=$'", "Division", "Matrix transpose", "Determinant"], ans: 0, cat: "Augmented Matrices", exp: "The vertical bar separates coefficients from constants, representing the equals sign '$=$'." },
+            { q: "Which of the following is NOT a valid Elementary Row Operation (ERO)?", opts: ["Subtracting a scalar number directly from all entries in a row", "Interchanging two rows ($R_1 \\leftrightarrow R_2$)", "Multiplying a row by a non-zero constant ($R_2 \\rightarrow cR_2$)", "Adding a multiple of one row to another row ($R_2 \\rightarrow R_2 + cR_1$)"], ans: 0, cat: "Row Operations", exp: "Subtracting a scalar directly from row entries (e.g. $R_2 \\rightarrow R_2 - 2$) is mathematically INVALID." },
+            { q: "What row operation converts Row 2 entry '$3$' into '$0$' using Row 1 leading entry '$1$'?", opts: ["$R_2 \\rightarrow R_2 - 3R_1$", "$R_2 \\rightarrow R_2 + 3R_1$", "$R_1 \\rightarrow R_1 - 3R_2$", "$R_2 \\rightarrow 3R_2$"], ans: 0, cat: "Row Operations", exp: "$R_2 \\rightarrow R_2 - 3R_1$ subtracts $3(1)$ from $3$, yielding $0$." },
+            { q: "What characterizes Row Echelon Form (REF)?", opts: ["Leading entries are $1$s and entries directly below leading $1$s are zero", "All entries above leading $1$s are zero", "Matrix must be square", "Determinant equals $1$"], ans: 0, cat: "Gaussian Elimination", exp: "REF requires leading $1$s in a stair-step pattern with zeros below them." },
+            { q: "How is Reduced Row Echelon Form (RREF) different from REF?", opts: ["RREF requires zeros both ABOVE and BELOW leading $1$s", "RREF has no leading $1$s", "RREF applies only to $2 \\times 2$ matrices", "RREF requires back-substitution"], ans: 0, cat: "Gauss-Jordan Elimination", exp: "RREF requires zeros above as well as below leading $1$s." },
+            { q: "What type of solution does an augmented matrix with row $[0 \\quad 0 \\quad 0 \\mid 7]$ have?", opts: ["No Solution (Inconsistent system)", "Unique Solution", "Infinitely Many Solutions", "Zero Solution"], ans: 0, cat: "Types of Solutions", exp: "$0 = 7$ is an impossible mathematical contradiction, meaning No Solution." },
+            { q: "What type of solution does an augmented matrix with row $[0 \\quad 0 \\quad 0 \\mid 0]$ represent?", opts: ["Infinitely Many Solutions (Dependent system)", "No Solution", "Unique Solution", "Trivial Solution"], ans: 0, cat: "Types of Solutions", exp: "A row of zeros without contradiction indicates free variables and infinitely many solutions." },
+            { q: "To find the inverse matrix $A^{-1}$ using row operations, we set up:", opts: ["$[ A \\mid I_3 ]$ and transform it into $[ I_3 \\mid A^{-1} ]$", "$[ A \\mid A ]$ and transform into $[ I_3 \\mid I_3 ]$", "$[ I_3 \\mid A ]$ and transform into $[ A^{-1} \\mid I_3 ]$", "$[ A \\mid 0 ]$"], ans: 0, cat: "Inverse Matrix", exp: "We augment $A$ with identity $I_3$: $[A \\mid I_3] \\rightarrow [I_3 \\mid A^{-1}]$." },
+            { q: "If $AX = B$, what is the correct formula to solve for variable vector $X$?", opts: ["$X = A^{-1}B$", "$X = BA^{-1}$", "$X = A / B$", "$X = B^{-1}A$"], ans: 0, cat: "AX=B Method", exp: "Pre-multiplying by $A^{-1}$ yields $X = A^{-1}B$." },
+            { q: "Is matrix multiplication generally commutative ($AB = BA$)?", opts: ["No, $AB \\neq BA$ in general", "Yes, always", "Only for $3 \\times 3$ matrices", "Yes, if both are row matrices"], ans: 0, cat: "Matrix Operations", exp: "Matrix multiplication is non-commutative in general ($AB \\neq BA$)." },
+            { q: "What matrix has $1$s on the main diagonal and $0$s elsewhere?", opts: ["Identity Matrix ($I$)", "Zero Matrix ($0$)", "Row Matrix", "Lower Triangular"], ans: 0, cat: "Matrix Operations", exp: "This defines an Identity Matrix $I$." },
+            { q: "What row operation notation represents swapping Row 1 and Row 3?", opts: ["$R_1 \\leftrightarrow R_3$", "$R_1 \\rightarrow R_3$", "$R_1 + R_3$", "$R_1 - R_3$"], ans: 0, cat: "Row Operations", exp: "Double arrow $\\leftrightarrow$ denotes row interchange." },
+            { q: "In back-substitution after Gaussian elimination, which variable is solved first?", opts: ["The last variable (e.g. $z$)", "The first variable (e.g. $x$)", "The middle variable (e.g. $y$)", "Any random variable"], ans: 0, cat: "Gaussian Elimination", exp: "Back-substitution works from bottom to top, solving the last variable first." }
+        ];
+
+        let currentQuizQuestions = [];
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+
+        function checkQuizLockState() {
+            const lockedCard = document.getElementById('quiz-locked-card');
+            const introCard = document.getElementById('quiz-intro-card');
+            const lockReasons = document.getElementById('quiz-lock-reasons');
+
+            if (!isQuizUnlocked()) {
+                lockedCard.classList.remove('hidden');
+                introCard.classList.add('hidden');
+
+                let html = '<strong class="block text-brand-deep mb-1">To unlock the Final Quiz, please complete:</strong>';
+                html += `<div>${isLearnComplete() ? '✓' : '🔒'} Step 01: All 8 Learning Lessons (${Object.keys(APP_STATE.lessonsCompleted).length}/8)</div>`;
+                html += `<div>${isThinkComplete() ? '✓' : '🔒'} Step 02: Think & Decide Reasoning Activities (${Object.keys(APP_STATE.thinkCompleted).length}/10)</div>`;
+                html += `<div>${isActivitiesComplete() ? '✓' : '🔒'} Step 03: Interactive Concept Activities (${Object.keys(APP_STATE.activitiesCompleted).length}/8)</div>`;
+                html += `<div>${isPracticeComplete() ? '✓' : '🔒'} Step 04: Practice Zone Attempt</div>`;
+                
+                if (lockReasons) lockReasons.innerHTML = html;
+            } else {
+                lockedCard.classList.add('hidden');
+                introCard.classList.remove('hidden');
+            }
+        }
+
+        function showQuizLockModal() {
+            checkQuizLockState();
+        }
+
+        function startQuiz() {
+            currentQuizQuestions = [...QUIZ_QUESTION_BANK].sort(() => 0.5 - Math.random()).slice(0, 15);
+            currentQuizIdx = 0;
+            quizScore = 0;
+            APP_STATE.quizSkillResults = {};
+
+            document.getElementById('quiz-intro-card').classList.add('hidden');
+            document.getElementById('quiz-running-card').classList.remove('hidden');
+
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = currentQuizQuestions[currentQuizIdx];
+
+            document.getElementById('quiz-question-counter').innerText = `Question ${currentQuizIdx + 1} of 15`;
+            document.getElementById('quiz-score-live').innerText = `Score: ${quizScore}`;
+            document.getElementById('quiz-progress-fill').style.width = `${((currentQuizIdx + 1) / 15) * 100}%`;
+            document.getElementById('quiz-question-text').innerHTML = q.q;
+
+            const optsBox = document.getElementById('quiz-options-container');
+            let html = '';
+
+            q.opts.forEach((opt, idx) => {
+                html += `
+                    <button onclick="selectQuizOption(${idx})" id="quiz-opt-${idx}" class="w-full text-left p-4 rounded-xl border border-gray-200 text-sm font-medium hover:border-brand-purple transition flex items-center space-x-3">
+                        <span class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + idx)}</span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            });
+
+            optsBox.innerHTML = html;
+            document.getElementById('quiz-feedback-box').classList.add('hidden');
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = true;
+            nextBtn.className = "bg-gray-200 text-gray-400 font-bold px-6 py-3 rounded-xl cursor-not-allowed transition flex items-center space-x-2";
+
+            triggerMathTypeset();
+        }
+
+        function selectQuizOption(optIdx) {
+            const q = currentQuizQuestions[currentQuizIdx];
+            const chosenBtn = document.getElementById(`quiz-opt-${optIdx}`);
+            const fbBox = document.getElementById('quiz-feedback-box');
+
+            fbBox.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+            if (!APP_STATE.quizSkillResults[q.cat]) APP_STATE.quizSkillResults[q.cat] = { correct: 0, total: 0 };
+            APP_STATE.quizSkillResults[q.cat].total += 1;
+
+            if (optIdx === q.ans) {
+                if (chosenBtn) chosenBtn.classList.add('quiz-option-correct');
+                fbBox.classList.add('bg-green-100', 'text-green-800');
+                fbBox.innerHTML = `<strong>✓ Correct!</strong> ${q.exp}`;
+                quizScore++;
+                APP_STATE.quizSkillResults[q.cat].correct += 1;
+            } else {
+                if (chosenBtn) chosenBtn.classList.add('quiz-option-incorrect');
+                const correctBtn = document.getElementById(`quiz-opt-${q.ans}`);
+                if (correctBtn) correctBtn.classList.add('quiz-option-correct');
+
+                fbBox.classList.add('bg-red-100', 'text-red-800');
+                fbBox.innerHTML = `<strong>✗ Not quite.</strong> ${q.exp}`;
+            }
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "bg-brand-deep text-white font-bold px-6 py-3 rounded-xl shadow hover:bg-brand-purple transition cursor-pointer flex items-center space-x-2";
+
+            triggerMathTypeset();
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIdx++;
+            if (currentQuizIdx < 15) {
+                renderQuizQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            APP_STATE.lastQuizScore = quizScore;
+            APP_STATE.quizAttempts++;
+            if (APP_STATE.bestQuizScore === null || quizScore > APP_STATE.bestQuizScore) {
+                APP_STATE.bestQuizScore = quizScore;
+            }
+            APP_STATE.completionDate = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+            saveProgress();
+
+            document.getElementById('quiz-running-card').classList.add('hidden');
+            navigateTo('results');
+        }
+
+        function renderResultsView() {
+            const score = APP_STATE.lastQuizScore || 0;
+            const percent = Math.round((score / 15) * 100);
+
+            document.getElementById('res-student-subtitle').innerText = `Student: ${APP_STATE.studentName} | Section: ${APP_STATE.studentSection}`;
+            document.getElementById('res-score').innerText = `${score}/15`;
+            document.getElementById('res-percent').innerText = `${percent}%`;
+            document.getElementById('res-correct').innerText = score;
+            document.getElementById('res-incorrect').innerText = 15 - score;
+
+            const feedbackBox = document.getElementById('teacher-feedback-text');
+            let feedbackText = '';
+
+            if (percent >= 80) {
+                feedbackText = `Outstanding work, ${APP_STATE.studentName}! You have demonstrated excellent overall mastery of systems of equations, particularly Gaussian elimination and matrix operations. Keep up the high standard!`;
+            } else if (percent >= 60) {
+                feedbackText = `Good effort, ${APP_STATE.studentName}. You understand the basic concepts and matrix representations well. Review elementary row operations and inverse matrix calculations to strengthen your overall understanding.`;
+            } else {
+                feedbackText = `Thank you for completing the module, ${APP_STATE.studentName}. You have started building a solid foundation in Topic 6. Revisit the learning notes on augmented matrices and row operations, then attempt the practice activities again before re-taking the assessment.`;
+            }
+
+            if (feedbackBox) feedbackBox.innerText = `"${feedbackText}"`;
+
+            const skillsGrid = document.getElementById('skills-breakdown-grid');
+            if (skillsGrid) {
+                let html = '';
+                const cats = ["Matrix Operations", "Augmented Matrices", "Row Operations", "Gaussian Elimination", "Gauss-Jordan Elimination", "Types of Solutions", "Inverse Matrix"];
+                
+                cats.forEach(c => {
+                    const res = APP_STATE.quizSkillResults[c] || { correct: 1, total: 1 };
+                    const status = (res.correct / res.total) >= 0.7 ? "Strong" : "Developing";
+                    const color = status === "Strong" ? "text-green-700 bg-green-50 border-green-200" : "text-yellow-700 bg-yellow-50 border-yellow-200";
+
+                    html += `
+                        <div class="p-3 rounded-xl border ${color} flex items-center justify-between font-medium">
+                            <span>${c}</span>
+                            <span class="font-bold uppercase text-[10px] px-2 py-0.5 bg-white/80 rounded border">${status}</span>
+                        </div>
+                    `;
+                });
+                skillsGrid.innerHTML = html;
+            }
+        }
+
+        function renderCertificateView() {
+            const lockedCard = document.getElementById('cert-locked-card');
+            const unlockedCard = document.getElementById('cert-unlocked-card');
+
+            if (!isModuleComplete()) {
+                lockedCard.classList.remove('hidden');
+                unlockedCard.classList.add('hidden');
+            } else {
+                lockedCard.classList.add('hidden');
+                unlockedCard.classList.remove('hidden');
+
+                document.getElementById('cert-student-name-display').innerText = APP_STATE.studentName || 'Student Name';
+                document.getElementById('cert-section-display').innerText = APP_STATE.studentSection || 'Section';
+                
+                const score = APP_STATE.lastQuizScore || 0;
+                const percent = Math.round((score / 15) * 100);
+                document.getElementById('cert-score-display').innerText = `${score} / 15 (${percent}%)`;
+                document.getElementById('cert-date-display').innerText = APP_STATE.completionDate || new Date().toLocaleDateString('en-GB');
+            }
+        }
+
+        async function downloadCertificatePNG() {
+            const certElement = document.getElementById('certificate-render-target');
+            if (!certElement) return;
+
+            const canvas = await html2canvas(certElement, { scale: 2, useCORS: true, logging: false });
+            const image = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.href = image;
+            const safeName = (APP_STATE.studentName || 'Student').replace(/\s+/g, '_');
+            link.download = `MTCF0114_Topic6_Certificate_${safeName}.png`;
+            link.click();
+        }
+
+        async function downloadCertificatePDF() {
+            const certElement = document.getElementById('certificate-render-target');
+            if (!certElement) return;
+
+            const canvas = await html2canvas(certElement, { scale: 2, useCORS: true, logging: false });
+            const imgData = canvas.toDataURL('image/png');
+
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('landscape', 'mm', 'a4');
+            const imgWidth = 297;
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+            pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+            const safeName = (APP_STATE.studentName || 'Student').replace(/\s+/g, '_');
+            pdf.save(`MTCF0114_Topic6_Certificate_${safeName}.pdf`);
+        }
+
+        function loadSavedProgress() {
+            try {
+                const saved = localStorage.getItem('MTCF0114_Topic6_Module_State');
+                if (saved) {
+                    APP_STATE = JSON.parse(saved);
+                }
+            } catch (e) {
+                console.warn('LocalStorage unavailable.');
+            }
+
+            if (APP_STATE.isRegistered && APP_STATE.studentName) {
+                const regModal = document.getElementById('registration-modal');
+                if (regModal) regModal.classList.add('hidden');
+                updateStudentInfoPill();
+            } else {
+                const regModal = document.getElementById('registration-modal');
+                if (regModal) regModal.classList.remove('hidden');
+            }
+
+            updateProgressDisplays();
+            updateLockStatus();
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem('MTCF0114_Topic6_Module_State', JSON.stringify(APP_STATE));
+            } catch (e) {
+                console.warn('LocalStorage saving error.');
+            }
+            updateProgressDisplays();
+            updateLockStatus();
+        }
+
+        function handleRegistration(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('reg-name-input').value.trim();
+            const sectionInput = document.getElementById('reg-section-input').value.trim();
+            const errBox = document.getElementById('reg-error-msg');
+
+            if (!nameInput || !sectionInput) {
+                errBox.innerText = "Please enter your full name and section before starting.";
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            APP_STATE.studentName = nameInput;
+            APP_STATE.studentSection = sectionInput;
+            APP_STATE.isRegistered = true;
+            saveProgress();
+
+            document.getElementById('registration-modal').classList.add('hidden');
+            updateStudentInfoPill();
+            navigateTo('home');
+        }
+
+        function updateStudentInfoPill() {
+            const pill = document.getElementById('header-student-pill');
+            const nameSpan = document.getElementById('header-student-name');
+            const secSpan = document.getElementById('header-student-section');
+
+            if (pill && nameSpan && secSpan) {
+                nameSpan.innerText = APP_STATE.studentName;
+                secSpan.innerText = APP_STATE.studentSection;
+                pill.classList.remove('hidden');
+            }
+        }
+
+        function isLearnComplete() {
+            return Object.keys(APP_STATE.lessonsCompleted).filter(k => APP_STATE.lessonsCompleted[k]).length >= 8;
+        }
+
+        function isThinkComplete() {
+            return Object.keys(APP_STATE.thinkCompleted).filter(k => APP_STATE.thinkCompleted[k]).length >= 5;
+        }
+
+        function isActivitiesComplete() {
+            return Object.keys(APP_STATE.activitiesCompleted).filter(k => APP_STATE.activitiesCompleted[k]).length >= 5;
+        }
+
+        function isPracticeComplete() {
+            return APP_STATE.practiceAttempted >= 3 || APP_STATE.practiceCompleted;
+        }
+
+        function isQuizUnlocked() {
+            return isLearnComplete() && isThinkComplete() && isActivitiesComplete() && isPracticeComplete();
+        }
+
+        function isModuleComplete() {
+            return isQuizUnlocked() && APP_STATE.lastQuizScore !== null;
+        }
+
+        function updateLockStatus() {
+            const quizUnlocked = isQuizUnlocked();
+            const modComplete = isModuleComplete();
+
+            const quizIcon = document.getElementById('nav-quiz-icon');
+            if (quizIcon) quizIcon.className = quizUnlocked ? 'fa-solid fa-trophy text-brand-purple' : 'fa-solid fa-lock text-gray-400';
+
+            const resIcon = document.getElementById('nav-results-icon');
+            if (resIcon) resIcon.className = modComplete ? 'fa-solid fa-chart-pie text-brand-purple' : 'fa-solid fa-lock text-gray-400';
+
+            const certIcon = document.getElementById('nav-cert-icon');
+            if (certIcon) certIcon.className = modComplete ? 'fa-solid fa-award text-brand-pink' : 'fa-solid fa-lock text-gray-400';
+        }
+
+        function updateProgressDisplays() {
+            const completedLessonsCount = Object.keys(APP_STATE.lessonsCompleted).filter(k => APP_STATE.lessonsCompleted[k]).length;
+            const completedActCount = Object.keys(APP_STATE.activitiesCompleted).filter(k => APP_STATE.activitiesCompleted[k]).length;
+            const completedThinkCount = Object.keys(APP_STATE.thinkCompleted).filter(k => APP_STATE.thinkCompleted[k]).length;
+
+            let overallPercent = Math.round(
+                (completedLessonsCount / 8 * 25) +
+                (completedThinkCount / 10 * 20) +
+                (completedActCount / 8 * 20) +
+                (isPracticeComplete() ? 15 : 0) +
+                (APP_STATE.lastQuizScore !== null ? (APP_STATE.lastQuizScore / 15 * 20) : 0)
+            );
+
+            const pBar = document.getElementById('header-progress-bar');
+            const pText = document.getElementById('header-progress-text');
+            if (pBar) pBar.style.width = overallPercent + '%';
+            if (pText) pText.innerText = overallPercent + '%';
+
+            updateRoadmapPills();
+        }
+
+        function updateRoadmapPills() {
+            const p1 = document.getElementById('step-pill-1');
+            const p2 = document.getElementById('step-pill-2');
+            const p3 = document.getElementById('step-pill-3');
+            const p4 = document.getElementById('step-pill-4');
+            const p5 = document.getElementById('step-pill-5');
+            const p6 = document.getElementById('step-pill-6');
+            const p7 = document.getElementById('step-pill-7');
+
+            if (p1 && isLearnComplete()) p1.className = 'px-2 py-1 rounded-md bg-green-600 text-white';
+            if (p2 && isThinkComplete()) p2.className = 'px-2 py-1 rounded-md bg-green-600 text-white';
+            if (p3 && isActivitiesComplete()) p3.className = 'px-2 py-1 rounded-md bg-green-600 text-white';
+            if (p4 && isPracticeComplete()) p4.className = 'px-2 py-1 rounded-md bg-green-600 text-white';
+            if (p5 && APP_STATE.lastQuizScore !== null) p5.className = 'px-2 py-1 rounded-md bg-green-600 text-white';
+            if (p6 && isModuleComplete()) p6.className = 'px-2 py-1 rounded-md bg-green-600 text-white';
+            if (p7 && isModuleComplete()) p7.className = 'px-2 py-1 rounded-md bg-brand-pink text-white';
+        }
+
+        function navigateTo(tabName) {
+            if (!APP_STATE.isRegistered && tabName !== 'home') {
+                document.getElementById('registration-modal').classList.remove('hidden');
+                return;
+            }
+
+            if (tabName === 'quiz' && !isQuizUnlocked()) {
+                showQuizLockModal();
+                tabName = 'quiz';
+            } else if ((tabName === 'results' || tabName === 'certificate') && !isModuleComplete()) {
+                alert("🔒 Please complete the Final Quiz first before accessing your Results or Certificate!");
+                return;
+            }
+
+            APP_STATE.currentTab = tabName;
+
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+
+            const activeSection = document.getElementById(`section-${tabName}`);
+            if (activeSection) activeSection.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('nav-active'));
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn) activeBtn.classList.add('nav-active');
+
+            if (tabName === 'learn') {
+                renderLessonNav();
+                loadLesson(APP_STATE.activeLessonId || 1);
+            } else if (tabName === 'activities') {
+                loadActivity(APP_STATE.activeActivityId || 1);
+            } else if (tabName === 'think') {
+                loadThinkActivity(APP_STATE.activeThinkActId || 1);
+                updateThinkingProfileUI();
+            } else if (tabName === 'practice') {
+                setPracticeLevel(APP_STATE.practiceLevel || 'basic');
+            } else if (tabName === 'quiz') {
+                checkQuizLockState();
+            } else if (tabName === 'results') {
+                renderResultsView();
+            } else if (tabName === 'certificate') {
+                renderCertificateView();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            triggerMathTypeset();
+        }
+
+        function startJourneyButton() {
+            if (!APP_STATE.isRegistered) {
+                document.getElementById('registration-modal').classList.remove('hidden');
+            } else {
+                navigateTo('learn');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        window.onload = function() {
+            loadSavedProgress();
+            navigateTo('home');
+        };
+    </script>
+</body>
+</html>
